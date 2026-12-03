@@ -1,0 +1,490 @@
+---
+title: "Marketing Brief: Where the $1M Goes"
+format:
+  html:
+    page-layout: full
+    toc: false
+    embed-resources: true
+    theme: [cosmo, custom.scss]
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/analysis.R")
+dol  <- function(x) scales::dollar(x, accuracy = 1)
+dolk <- function(x) ifelse(x >= 1e6, paste0("$", formatC(x / 1e6, format = "f", digits = 2), "M"),
+                    ifelse(x >= 1e3, paste0("$", round(x / 1e3), "K"), paste0("$", round(x))))
+pct  <- function(x, d = 0) scales::percent(x, accuracy = 10^-d)
+out  <- function(x) cat(gsub("\n[ \t]+", "\n", x), "\n")   # strip indents so Pandoc keeps it as HTML
+esc  <- function(x) htmltools::htmlEscape(as.character(x))
+
+bt <- budget_table %>% arrange(desc(allocation)) %>%
+  mutate(segment = as.character(segment), color = seg_colors[segment],
+         cust_share = n / sum(n), rev_share = n * annual_value / sum(n * annual_value),
+         risk = 1 - p_return)
+top <- bt[1, ]
+auc_final  <- as.numeric(pROC::auc(roc_final))
+sc         <- strategy_compare %>% mutate(strategy = as.character(strategy))
+rec_profit <- sc$incremental_profit[sc$strategy == "Recommended (optimized)"]
+eq_profit  <- sc$incremental_profit[sc$strategy == "Equal split"]
+
+# Waffle: 100 squares, each = 1% of the budget, largest-remainder rounding
+waffle_counts <- function(shares) {
+  raw <- shares * 100; base <- floor(raw)
+  extra <- 100 - sum(base)
+  if (extra > 0) base[order(raw - base, decreasing = TRUE)[seq_len(extra)]] <- base[order(raw - base, decreasing = TRUE)[seq_len(extra)]] + 1
+  base
+}
+wc <- waffle_counts(bt$pct_budget)
+waffle_html <- paste0(unlist(map2(bt$color, wc, ~ rep(sprintf('<i style="background:%s"></i>', .x), .y))), collapse = "")
+```
+
+```{=html}
+<style>
+  :root { --ink:#151c2c; --muted:#5d6779; --line:#e5e8ef; --bg:#f4f5f9; --card:#fff; --accent:#E45756; }
+  body, #quarto-content, main.content { background: var(--bg) !important; }
+  body { color: var(--ink); font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #quarto-document-content, main.content { max-width: 1180px; margin: 0 auto; }
+  #title-block-header { display:none; }
+  h1, h2, h3 { font-family: inherit; border: none !important; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 700; }
+  /* hero */
+  .hero { display:grid; grid-template-columns: 1.35fr 1fr; gap: 36px; align-items:center;
+          background: radial-gradient(1200px 400px at 0% 0%, #34466b 0%, #151c2c 60%); color:#fff;
+          border-radius: 22px; padding: 40px 44px; margin: 26px 0 20px; }
+  .hero .eyebrow { opacity:.65; }
+  .hero h1 { font-size: 2.35rem; font-weight: 800; line-height: 1.12; margin: 10px 0 14px; color:#fff; letter-spacing:-.02em; }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg,#ffb27a,#ff7a85); -webkit-background-clip:text; background-clip:text; color: transparent; }
+  .hero p { opacity:.82; font-size: 1.02rem; margin:0; }
+  .wafflebox { background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 18px; }
+  .wafflebox .big { font-size: 2rem; font-weight: 800; }
+  .wafflebox small { opacity:.65; }
+  .waffle { display:grid; grid-template-columns: repeat(20, 1fr); gap: 4px; margin: 12px 0 10px; }
+  .waffle i { display:block; aspect-ratio: 1; border-radius: 3px; transition: background .25s; }
+  .wlegend { display:flex; flex-wrap:wrap; gap: 6px 14px; font-size:.78rem; opacity:.9; }
+  .wlegend span::before { content:""; display:inline-block; width:9px; height:9px; border-radius:2px; background: var(--c); margin-right:6px; }
+  /* kpis */
+  .kpis { display:grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+  .kpi { background: var(--card); border:1px solid var(--line); border-radius: 16px; padding: 18px 20px; position:relative; overflow:hidden; }
+  .kpi::after { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background: var(--k, #4C78A8); }
+  .kpi .v { font-size: 1.9rem; font-weight: 800; letter-spacing:-.02em; line-height:1.1; }
+  .kpi .l { color: var(--muted); font-size: .84rem; margin-top: 4px; }
+  /* panels */
+  .panel { background: var(--card); border:1px solid var(--line); border-radius: 18px; padding: 26px 30px; margin-bottom: 20px; }
+  .panel h2 { font-size: 1.2rem; font-weight: 800; margin: 2px 0 4px; letter-spacing:-.01em; }
+  .panel .sub { color: var(--muted); font-size: .9rem; margin-bottom: 18px; }
+  .panel .eyebrow { color: var(--accent); }
+  .grid2 { display:grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
+  .grid2b { display:grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .note { font-size:.86rem; color: var(--muted); margin-top: 12px; }
+  /* matrix */
+  .matrix svg { width:100%; height:auto; display:block; }
+  /* share bars */
+  .share { margin: 0 0 16px; }
+  .share .hd { display:flex; justify-content:space-between; font-weight:700; font-size:.92rem; margin-bottom: 6px; }
+  .share .hd span:last-child { font-weight:600; font-size:.8rem; padding: 2px 8px; border-radius: 99px; }
+  .sbar { display:grid; grid-template-columns: 74px 1fr 42px; align-items:center; gap: 8px; font-size:.76rem; color: var(--muted); margin: 3px 0; }
+  .sbar .t { background: var(--bg); border-radius: 6px; height: 10px; overflow:hidden; }
+  .sbar .f { height: 100%; border-radius: 6px; }
+  /* cards */
+  .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .card { border:1px solid var(--line); border-radius: 16px; padding: 18px; display:flex; flex-direction:column;
+          background: linear-gradient(180deg, color-mix(in srgb, var(--c) 9%, white) 0, white 90px); }
+  .card .goal { color: var(--c); }
+  .card h3 { font-size: 1.12rem; font-weight: 800; margin: 4px 0 2px; }
+  .card .size { color: var(--muted); font-size:.82rem; margin-bottom: 12px; }
+  .card .money { font-size: 1.75rem; font-weight: 800; letter-spacing:-.02em; }
+  .card .per { color: var(--muted); font-size:.8rem; margin-bottom: 12px; }
+  .stats { display:grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+  .stats div { background: var(--bg); border-radius: 8px; padding: 7px 9px; }
+  .stats b { display:block; font-size: 1rem; }
+  .stats small { color: var(--muted); font-size: .7rem; }
+  .fp { margin-bottom: 12px; }
+  .fp .r { display:grid; grid-template-columns: 82px 1fr; align-items:center; gap: 6px; font-size:.7rem; color: var(--muted); margin: 2px 0; }
+  .fp .axis { position:relative; height: 8px; background: var(--bg); border-radius: 4px; }
+  .fp .axis::before { content:""; position:absolute; left:50%; top:-2px; bottom:-2px; width:1px; background:#c4c9d4; }
+  .fp .b { position:absolute; top:0; bottom:0; border-radius:4px; background: var(--c); }
+  .card .act { font-size:.86rem; flex-grow:1; }
+  .card .kl { font-size:.76rem; color: var(--muted); border-top:1px solid var(--line); padding-top: 8px; margin-top: 10px; }
+  /* strategy bars */
+  .sb { display:grid; grid-template-columns: 170px 1fr 64px 70px; align-items:center; gap: 10px; margin: 9px 0; font-size:.88rem; }
+  .sb .t { background: var(--bg); border-radius: 8px; height: 20px; }
+  .sb .f { height:100%; border-radius: 8px; background:#bcc3cf; }
+  .sb.rec { font-weight:700; } .sb.rec .f { background: var(--accent); }
+  .sb .d { font-size:.78rem; color: var(--muted); text-align:right; }
+  .mde { width:100%; font-size:.86rem; border-collapse: collapse; }
+  .mde td { padding: 7px 4px; border-bottom: 1px solid var(--line); }
+  .mde td:last-child { text-align:right; font-weight:700; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; }
+  /* simulator */
+  .sim { display:grid; grid-template-columns: 1fr 1.1fr; gap: 26px; }
+  .presets { display:flex; flex-wrap:wrap; gap: 8px; margin-bottom: 16px; }
+  .presets button { border:1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 99px;
+                    padding: 6px 14px; font-size: .82rem; font-weight:600; cursor:pointer; }
+  .presets button.on { background: var(--ink); color:#fff; border-color: var(--ink); }
+  .sl { margin: 12px 0; }
+  .sl .top { display:flex; justify-content:space-between; font-size:.88rem; font-weight:600; }
+  .sl .top .val { font-variant-numeric: tabular-nums; }
+  .sl input[type=range] { -webkit-appearance:none; appearance:none; width:100%; height:8px; border-radius:99px; margin-top:8px;
+    background: linear-gradient(to right, var(--c) var(--p,0%), #e5e8ef var(--p,0%)); outline:none; }
+  .sl input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:20px; height:20px; border-radius:50%;
+    background:#fff; border:4px solid var(--c); box-shadow:0 1px 4px rgba(0,0,0,.2); cursor:pointer; }
+  .sl input[type=range]::-moz-range-thumb { width:14px; height:14px; border-radius:50%; background:#fff;
+    border:4px solid var(--c); box-shadow:0 1px 4px rgba(0,0,0,.2); cursor:pointer; }
+  .lock { font-size:.82rem; color: var(--muted); display:flex; align-items:center; gap:6px; margin-top: 6px; }
+  .readout { display:grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 14px; }
+  .readout div { background: var(--bg); border-radius: 12px; padding: 12px 14px; }
+  .readout b { display:block; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+  .readout small { color: var(--muted); font-size:.74rem; }
+  .bad { color: var(--accent); } .good { color:#2f8f4e; }
+  #sim-curves svg { width:100%; height:auto; display:block; }
+  #sim-waffle { grid-template-columns: repeat(25, 1fr); gap: 3px; margin: 4px 0 0; }
+  /* flow */
+  .flow { display:flex; flex-wrap:wrap; gap: 8px; align-items:center; font-size:.84rem; margin-top: 10px; }
+  .flow .step { background: var(--bg); border:1px solid var(--line); border-radius: 99px; padding: 6px 12px; }
+  .flow .arr { color: var(--muted); }
+  .hero > *, .grid2 > *, .grid2b > *, .sim > *, .kpis > *, .cards > * { min-width: 0; }
+  @media (max-width: 900px) {
+    .hero { padding: 26px 22px; gap: 20px; } .hero h1 { font-size: 1.7rem; }
+    .panel { padding: 20px 18px; } .readout b { font-size: 1.05rem; }
+    .hero, .grid2, .grid2b, .sim { grid-template-columns: 1fr; }
+    .kpis { grid-template-columns: repeat(2,1fr); }
+    .sb { grid-template-columns: 120px 1fr 56px; } .sb .d { display:none; }
+  }
+  @media print { .simpanel { display:none; } body { background:#fff; } }
+</style>
+```
+
+```{r}
+#| label: hero
+#| results: asis
+legend <- paste0(sprintf('<span style="--c:%s">%s &middot; %s</span>', bt$color, esc(bt$segment), dolk(bt$allocation)), collapse = "")
+out(sprintf('
+<div class="hero">
+  <div>
+    <div class="eyebrow">Marketing brief &middot; dunnhumby Complete Journey &middot; %s households</div>
+    <h1>Spend where marketing <em>changes behavior</em>, not where customers return anyway.</h1>
+    <p>The largest share, <b>%s (%s)</b>, goes to <b>%s</b>. Every segment keeps a randomized 20%% holdout so we can measure what the spend actually caused, then shift next quarter&rsquo;s money toward what works.</p>
+  </div>
+  <div class="wafflebox">
+    <div class="big">$1,000,000</div><small>each square = $10,000</small>
+    <div class="waffle">%s</div>
+    <div class="wlegend">%s</div>
+  </div>
+</div>', scales::comma(nrow(cust)), dolk(top$allocation), pct(top$pct_budget), esc(top$segment),
+  waffle_html, legend))
+
+out(sprintf('
+<div class="kpis">
+  <div class="kpi" style="--k:#4C78A8"><div class="v">%s</div><div class="l">households grouped into %d behavioral segments</div></div>
+  <div class="kpi" style="--k:#54A24B"><div class="v">%s</div><div class="l">came back in Oct&ndash;Dec (holdout quarter)</div></div>
+  <div class="kpi" style="--k:#F58518"><div class="v">%.2f</div><div class="l">AUC predicting return on unseen customers</div></div>
+  <div class="kpi" style="--k:#E45756"><div class="v">%s</div><div class="l">more modeled profit than an equal split (%s vs %s)</div></div>
+</div>', scales::comma(nrow(cust)), K, pct(data_summary$retention_rate), auc_final,
+  sprintf("%+.0f%%", 100 * (rec_profit / eq_profit - 1)), dolk(rec_profit), dolk(eq_profit)))
+```
+
+```{r}
+#| label: matrix
+#| results: asis
+# ---- Value x risk matrix (pure SVG) ----
+W <- 600; H <- 440; ml <- 62; mr <- 20; mt <- 22; mb <- 54; pad <- 44
+xmax <- max(0.05, max(bt$risk) * 1.25)
+xs <- function(r) ml + pad + sqrt(r / xmax) * (W - ml - mr - pad)                     # sqrt scale spreads low-risk segments
+ylo <- log10(min(bt$annual_value) / 1.8); yhi <- log10(max(bt$annual_value) * 1.8)
+ys <- function(v) mt + (yhi - log10(v)) / (yhi - ylo) * (H - mt - mb)
+x_div <- xs(1 - mean(cust$p_return)); y_div <- ys(mean(cust$annual_value))
+rad <- 12 + 24 * sqrt(bt$n / max(bt$n))
+xt <- pretty(c(0, xmax), 5); xt <- xt[xt <= xmax]
+yt <- c(100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000)
+yt <- yt[log10(yt) > ylo & log10(yt) < yhi]
+svg <- c(
+  sprintf('<svg viewBox="0 0 %d %d" role="img" aria-label="Segments by churn risk and customer value">', W, H),
+  sprintf('<rect x="%f" y="%f" width="%f" height="%f" fill="#eef3fb"/>', ml, mt, x_div - ml, y_div - mt),
+  sprintf('<rect x="%f" y="%f" width="%f" height="%f" fill="#fdf0ee"/>', x_div, mt, W - mr - x_div, y_div - mt),
+  sprintf('<rect x="%f" y="%f" width="%f" height="%f" fill="#f3f8f1"/>', ml, y_div, x_div - ml, H - mb - y_div),
+  sprintf('<rect x="%f" y="%f" width="%f" height="%f" fill="#f7f6f2"/>', x_div, y_div, W - mr - x_div, H - mb - y_div),
+  sprintf('<text x="%f" y="%f" font-size="11" font-weight="700" fill="#4C78A8" letter-spacing="1.5">PROTECT</text>', ml + 10, mt + 18),
+  sprintf('<text x="%f" y="%f" font-size="11" font-weight="700" fill="#E45756" letter-spacing="1.5" text-anchor="end">RESCUE</text>', W - mr - 10, mt + 18),
+  sprintf('<text x="%f" y="%f" font-size="11" font-weight="700" fill="#54A24B" letter-spacing="1.5">GROW</text>', ml + 10, H - mb - 10),
+  sprintf('<text x="%f" y="%f" font-size="11" font-weight="700" fill="#8a7f6a" letter-spacing="1.5" text-anchor="end">LOW-COST WIN-BACK</text>', W - mr - 10, H - mb - 10),
+  sprintf('<line x1="%f" x2="%f" y1="%f" y2="%f" stroke="#c4c9d4" stroke-dasharray="4 4"/>', x_div, x_div, mt, H - mb),
+  sprintf('<line x1="%f" x2="%f" y1="%f" y2="%f" stroke="#c4c9d4" stroke-dasharray="4 4"/>', ml, W - mr, y_div, y_div),
+  sprintf('<text x="%f" y="%f" font-size="11" fill="#5d6779" text-anchor="middle">%s</text>', xs(xt), H - mb + 18, pct(xt)),
+  sprintf('<text x="%f" y="%f" font-size="11" fill="#5d6779" text-anchor="end">%s</text>', ml - 8, ys(yt) + 4, dolk(yt)),
+  sprintf('<text x="%f" y="%f" font-size="12" font-weight="600" fill="#151c2c" text-anchor="middle">Churn risk &rarr; (1 &minus; predicted return probability, sqrt scale)</text>', (ml + W - mr) / 2, H - 12),
+  sprintf('<text transform="translate(16,%f) rotate(-90)" font-size="12" font-weight="600" fill="#151c2c" text-anchor="middle">Avg annual spend per household &rarr;</text>', (mt + H - mb) / 2),
+  sprintf('<circle cx="%f" cy="%f" r="%f" fill="%s" fill-opacity=".82" stroke="#fff" stroke-width="2"><title>%s: %s households, %s budget</title></circle>',
+          xs(bt$risk), ys(bt$annual_value), rad, bt$color, esc(bt$segment), scales::comma(bt$n), dolk(bt$allocation)),
+  sprintf('<text x="%f" y="%f" font-size="12.5" font-weight="800" fill="#151c2c" text-anchor="%s">%s</text><text x="%f" y="%f" font-size="11" fill="#5d6779" text-anchor="%s">%s households &middot; %s</text>',
+          xs(bt$risk) + ifelse(xs(bt$risk) > W - 190, -(rad + 8), rad + 8), ys(bt$annual_value) - 2,
+          ifelse(xs(bt$risk) > W - 190, "end", "start"), esc(bt$segment),
+          xs(bt$risk) + ifelse(xs(bt$risk) > W - 190, -(rad + 8), rad + 8), ys(bt$annual_value) + 13,
+          ifelse(xs(bt$risk) > W - 190, "end", "start"), scales::comma(bt$n), dolk(bt$allocation)),
+  '</svg>')
+
+share_html <- paste0(sprintf('
+  <div class="share">
+    <div class="hd"><span>%s</span><span style="background:%s;color:%s">%s</span></div>
+    <div class="sbar"><span>Customers</span><div class="t"><div class="f" style="width:%.1f%%;background:#c9ced8"></div></div><span>%s</span></div>
+    <div class="sbar"><span>Revenue</span><div class="t"><div class="f" style="width:%.1f%%;background:#8d96a8"></div></div><span>%s</span></div>
+    <div class="sbar"><span><b style="color:var(--ink)">Budget</b></span><div class="t"><div class="f" style="width:%.1f%%;background:%s"></div></div><span><b style="color:var(--ink)">%s</b></span></div>
+  </div>',
+  esc(bt$segment),
+  ifelse(bt$pct_budget > bt$cust_share, "#e9f5ec", "#f1f2f5"), ifelse(bt$pct_budget > bt$cust_share, "#2f8f4e", "#5d6779"),
+  ifelse(bt$pct_budget > bt$cust_share, "over-weighted", "under-weighted"),
+  100 * bt$cust_share / max(c(bt$cust_share, bt$rev_share, bt$pct_budget)), pct(bt$cust_share),
+  100 * bt$rev_share  / max(c(bt$cust_share, bt$rev_share, bt$pct_budget)), pct(bt$rev_share),
+  100 * bt$pct_budget / max(c(bt$cust_share, bt$rev_share, bt$pct_budget)), bt$color, pct(bt$pct_budget)), collapse = "")
+
+out(sprintf('
+<div class="grid2">
+  <div class="panel matrix">
+    <div class="eyebrow">The customer landscape</div>
+    <h2>Value vs. risk: four segments, four different jobs</h2>
+    <div class="sub">Bubble size = households. Dashed lines = customer-base averages. Hover a bubble for details.</div>
+    %s
+  </div>
+  <div class="panel">
+    <div class="eyebrow">Deliberate, not proportional</div>
+    <h2>Budget share vs. size and revenue</h2>
+    <div class="sub">An equal or size-based split would make the three bars match. Ours don&rsquo;t, on purpose.</div>
+    %s
+  </div>
+</div>', paste(svg, collapse = "\n"), share_html))
+```
+
+```{r}
+#| label: cards
+#| results: asis
+fp_vars <- c("Spend", "Trips", "Discount rate", "Days since last trip", "Q3 share (trend)")
+fp <- seg_heat %>% mutate(name = as.character(name), segment = as.character(segment)) %>% filter(name %in% fp_vars)
+fingerprint <- function(seg) {
+  d <- fp %>% filter(segment == seg) %>% arrange(match(name, fp_vars))
+  paste0(sprintf('<div class="r"><span>%s</span><div class="axis"><div class="b" style="%s:50%%;width:%.1f%%"></div></div></div>',
+                 c("Spend", "Trips", "Discounts", "Days inactive", "Q3 trend"),
+                 ifelse(d$value >= 0, "left", "right"), pmin(50, abs(d$value) / 1.5 * 50)), collapse = "")
+}
+cards <- paste0(map_chr(seq_len(nrow(bt)), function(i) {
+  b <- bt[i, ]
+  sprintf('
+  <div class="card" style="--c:%s">
+    <div class="eyebrow goal">%s</div>
+    <h3>%s</h3>
+    <div class="size">%s households &middot; %s of customers</div>
+    <div class="money">%s</div>
+    <div class="per">%s of budget &middot; %s per household</div>
+    <div class="stats">
+      <div><b>%s</b><small>predicted return</small></div>
+      <div><b>%s</b><small>avg annual spend</small></div>
+      <div><b>%s</b><small>past coupon redeemers</small></div>
+      <div><b>%s</b><small>actual Q4 return</small></div>
+    </div>
+    <div class="fp">%s</div>
+    <div class="act">%s</div>
+    <div class="kl"><b>Success metric:</b> %s</div>
+  </div>', b$color, esc(b$goal), esc(b$segment), scales::comma(b$n), pct(b$cust_share),
+          dol(b$allocation), pct(b$pct_budget), dol(b$spend_per_customer),
+          pct(b$p_return), dol(b$annual_value), pct(b$redeemer_rate), pct(b$actual_return),
+          fingerprint(b$segment), esc(b$action), esc(b$kpi))
+}), collapse = "")
+out(sprintf('<div class="panel"><div class="eyebrow">Segment playbook</div><h2>Who they are, what they get, how we measure it</h2>
+<div class="sub">Built with PCA + k-means on purchase behavior (not demographics). Mini-bars = how far each segment sits from the average customer.</div>
+<div class="cards">%s</div></div>', cards))
+```
+
+```{r}
+#| label: why
+#| results: asis
+sc2 <- sc %>% arrange(desc(incremental_profit)) %>% mutate(vs_eq = incremental_profit / eq_profit - 1)
+mx <- max(sc2$incremental_profit)
+rows <- paste0(sprintf('<div class="sb %s"><div>%s</div><div class="t"><div class="f" style="width:%.1f%%"></div></div><div>%s</div><div class="d">%s</div></div>',
+                       ifelse(sc2$strategy == "Recommended (optimized)", "rec", ""), esc(sc2$strategy),
+                       100 * sc2$incremental_profit / mx, dolk(sc2$incremental_profit),
+                       ifelse(sc2$strategy == "Equal split", "baseline", sprintf("%+.1f%% vs equal", 100 * sc2$vs_eq))), collapse = "")
+hi <- bt %>% slice_max(p_return, n = 1, with_ties = FALSE)
+ex <- experiment %>% mutate(segment = as.character(segment)) %>% arrange(match(segment, bt$segment))
+mde_rows <- paste0(sprintf('<tr><td><span class="dot" style="background:%s"></span>%s</td><td>%s treated / %s holdout</td><td>%s</td></tr>',
+                           seg_colors[ex$segment], esc(ex$segment), scales::comma(ex$treat), scales::comma(ex$control), pct(ex$mde_pct)),
+                   collapse = "")
+out(sprintf('
+<div class="grid2b">
+  <div class="panel">
+    <div class="eyebrow">Why not equal? Why not the likeliest returners?</div>
+    <h2>Same $1M, different outcomes</h2>
+    <div class="sub">Modeled incremental gross profit by allocation strategy</div>
+    %s
+    <div class="note"><b>%s</b> already returns at %s. Pouring money there mostly pays for purchases that would have happened anyway. Predicted return &ne; incremental opportunity.</div>
+  </div>
+  <div class="panel">
+    <div class="eyebrow">Proving causation</div>
+    <h2>Randomized holdout in every segment</h2>
+    <div class="sub">80%% treated / 20%% held out for one quarter. Smallest lift we could reliably detect (80%% power, &alpha; = 0.05):</div>
+    <table class="mde">%s</table>
+    <div class="note">Success = incremental spend per household (treated &minus; holdout) and ROI. Segments without measurable lift lose budget next quarter (test &rarr; learn &rarr; reallocate).</div>
+  </div>
+</div>', rows, esc(hi$segment), pct(hi$p_return), mde_rows))
+```
+
+```{r}
+#| label: sim-data
+#| results: asis
+round5k <- function(x) { r <- round(x / 5000) * 5000; r[which.max(r)] <- r[which.max(r)] + (BUDGET - sum(r)); r }
+sim_json <- list(
+  budget = BUDGET,
+  segments = map(seq_len(nrow(seg_econ)), function(i) {
+    s <- as.character(seg_econ$segment[i])
+    list(name = s, color = unname(seg_colors[s]), n = seg_econ$n[i],
+         U = seg_U(seg_econ, ASSUMP)[i], margin = ASSUMP$margin, h = ASSUMP$half_sat)
+  }),
+  presets = list(
+    "Recommended" = strategies[["Recommended (optimized)"]],
+    "Equal split" = round5k(strategies[["Equal split"]]),
+    "By size"     = round5k(strategies[["Proportional to size"]]),
+    "Chase likely returners" = round5k(strategies[["Chase highest return prob."]])
+  )
+)
+out(sprintf('<script>window.BRIEF = %s;</script>', jsonlite::toJSON(sim_json, auto_unbox = TRUE, digits = 8)))
+```
+
+```{=html}
+<div class="panel simpanel">
+  <div class="eyebrow">Interactive</div>
+  <h2>Build your own allocation</h2>
+  <div class="sub">Pick a starting strategy, then drag. With &ldquo;keep total at $1M&rdquo; on, the other segments rebalance automatically. The curves show diminishing returns: the dot is where each segment sits.</div>
+  <div class="sim">
+    <div>
+      <div class="presets" id="sim-presets"></div>
+      <div id="sim-sliders"></div>
+      <label class="lock"><input type="checkbox" id="sim-lock" checked> Keep total at $1,000,000</label>
+    </div>
+    <div>
+      <div class="readout">
+        <div><b id="sim-total">$0</b><small id="sim-total-l">allocated</small></div>
+        <div><b id="sim-profit">$0</b><small>modeled incremental profit</small></div>
+        <div><b id="sim-delta">$0</b><small>vs. recommended plan</small></div>
+      </div>
+      <div id="sim-curves"></div>
+      <div class="waffle" id="sim-waffle"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const D = window.BRIEF; if (!D) return;
+  const B = D.budget, STEP = 5000, S = D.segments;
+  const money = v => "$" + Math.round(v).toLocaleString("en-US");
+  const short = v => Math.abs(v) >= 1e6 ? "$" + (v / 1e6).toFixed(2) + "M" : Math.abs(v) >= 1e3 ? "$" + Math.round(v / 1e3) + "K" : "$" + Math.round(v);
+  const prof = (s, x) => s.margin * s.n * s.U * (1 - Math.exp(-(x / s.n) / s.h));
+  const totalProfit = a => S.reduce((acc, s, i) => acc + prof(s, a[i]), 0);
+  const recProfit = totalProfit(D.presets["Recommended"]);
+  let alloc = D.presets["Recommended"].slice();
+  const $ = id => document.getElementById(id);
+
+  // preset buttons
+  const presetBox = $("sim-presets");
+  Object.keys(D.presets).forEach(name => {
+    const b = document.createElement("button"); b.textContent = name; b.type = "button";
+    b.onclick = () => { alloc = D.presets[name].slice(); setActive(name); render(); };
+    presetBox.appendChild(b);
+  });
+  function setActive(name) { [...presetBox.children].forEach(b => b.classList.toggle("on", b.textContent === name)); }
+
+  // sliders
+  const sliderBox = $("sim-sliders"), inputs = [], labels = [];
+  S.forEach((s, i) => {
+    const w = document.createElement("div"); w.className = "sl"; w.style.setProperty("--c", s.color);
+    w.innerHTML = `<div class="top"><span><span class="dot" style="background:${s.color}"></span>${s.name}</span><span class="val"></span></div>`;
+    const inp = document.createElement("input");
+    Object.assign(inp, { type: "range", min: 0, max: B, step: STEP, value: alloc[i] });
+    inp.setAttribute("aria-label", s.name + " allocation");
+    inp.addEventListener("input", () => { setActive(null); move(i, +inp.value); });
+    w.appendChild(inp); sliderBox.appendChild(w);
+    inputs.push(inp); labels.push(w.querySelector(".val"));
+  });
+
+  function move(i, v) {
+    if (!$("sim-lock").checked) { alloc[i] = v; return render(); }
+    v = Math.min(B, Math.max(0, v));
+    const others = alloc.reduce((a, x, j) => j === i ? a : a + x, 0), rest = B - v, n = alloc.length - 1;
+    let next = alloc.map((x, j) => j === i ? v : (others > 0 ? x * rest / others : rest / n));
+    next = next.map(x => Math.round(x / STEP) * STEP);
+    const diff = B - next.reduce((a, b) => a + b, 0);
+    if (diff !== 0) {
+      let k = -1, best = -Infinity;
+      next.forEach((x, j) => { if (j !== i && x + diff >= 0 && x > best) { best = x; k = j; } });
+      next[k >= 0 ? k : i] += diff;
+    }
+    alloc = next; render();
+  }
+
+  // response curves (SVG, no libraries)
+  function curves() {
+    const W = 560, H = 230, ml = 52, mr = 26, mt = 10, mb = 30;
+    const ymax = Math.max(...S.map(s => prof(s, B))) * 1.05 || 1;
+    const X = x => ml + x / B * (W - ml - mr), Y = y => mt + (1 - y / ymax) * (H - mt - mb);
+    let g = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Diminishing returns curves">`;
+    [0, .25, .5, .75, 1].forEach(t => {
+      g += `<line x1="${ml}" x2="${W - mr}" y1="${Y(t * ymax)}" y2="${Y(t * ymax)}" stroke="#eceef3"/>`;
+      g += `<text x="${ml - 6}" y="${Y(t * ymax) + 4}" font-size="10" fill="#5d6779" text-anchor="end">${short(t * ymax)}</text>`;
+      g += `<text x="${X(t * B)}" y="${H - 10}" font-size="10" fill="#5d6779" text-anchor="${t === 1 ? "end" : "middle"}">${short(t * B)}</text>`;
+    });
+    S.forEach((s, i) => {
+      let d = ""; for (let k = 0; k <= 60; k++) { const x = B * k / 60; d += (k ? "L" : "M") + X(x).toFixed(1) + "," + Y(prof(s, x)).toFixed(1); }
+      g += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.5" opacity=".9"/>`;
+      g += `<circle cx="${X(alloc[i])}" cy="${Y(prof(s, alloc[i]))}" r="6.5" fill="${s.color}" stroke="#fff" stroke-width="2"><title>${s.name}: ${money(alloc[i])} → ${money(prof(s, alloc[i]))}</title></circle>`;
+    });
+    return g + `<text x="${ml}" y="${mt + 2}" font-size="10" fill="#5d6779" dy="8">incremental profit</text></svg>`;
+  }
+
+  function waffle() {
+    const cells = 100, raw = alloc.map(a => a / B * cells), base = raw.map(Math.floor);
+    let left = Math.min(cells, Math.round(alloc.reduce((a, b) => a + b, 0) / B * cells)) - base.reduce((a, b) => a + b, 0);
+    raw.map((r, i) => [r - base[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { base[i]++; left--; } });
+    let h = ""; S.forEach((s, i) => { for (let k = 0; k < base[i] && h.split("<i").length <= cells; k++) h += `<i style="background:${s.color}"></i>`; });
+    while (h.split("<i").length <= cells) h += `<i style="background:#e5e8ef"></i>`;
+    return h;
+  }
+
+  function render() {
+    inputs.forEach((inp, i) => { inp.value = alloc[i]; inp.style.setProperty("--p", (alloc[i] / B * 100) + "%"); labels[i].textContent = money(alloc[i]) + "  ·  " + Math.round(alloc[i] / B * 100) + "%"; });
+    const tot = alloc.reduce((a, b) => a + b, 0), p = totalProfit(alloc), d = p - recProfit;
+    $("sim-total").textContent = money(tot);
+    $("sim-total").className = tot === B ? "" : "bad";
+    $("sim-total-l").textContent = tot === B ? "allocated ✓" : (tot > B ? "over budget" : "unallocated: " + money(B - tot));
+    $("sim-profit").textContent = money(p);
+    $("sim-delta").textContent = (d >= 0 ? "+" : "−") + money(Math.abs(d));
+    $("sim-delta").className = d >= -1 ? "good" : "bad";
+    $("sim-curves").innerHTML = curves();
+    $("sim-waffle").innerHTML = waffle();
+  }
+  setActive("Recommended"); render();
+})();
+</script>
+```
+
+```{r}
+#| label: footer
+#| results: asis
+out(sprintf('
+<div class="panel">
+  <div class="eyebrow">Method</div>
+  <h2>How this was built</h2>
+  <div class="flow">
+    <div class="step">Jan&ndash;Sep 2017 transactions</div><div class="arr">&rarr;</div>
+    <div class="step">12 behavioral features per household</div><div class="arr">&rarr;</div>
+    <div class="step">PCA (%d components, %s of variance)</div><div class="arr">&rarr;</div>
+    <div class="step">k-means, k = %d</div><div class="arr">&rarr;</div>
+    <div class="step">Logistic regression (test AUC %.2f)</div><div class="arr">&rarr;</div>
+    <div class="step">Marginal-return optimizer + 300-run stress test</div>
+  </div>
+  <div class="note">Assumptions: %s gross margin; campaigns can save up to %s of would-be churners; base spend lift %s, scaled by each segment&rsquo;s past coupon responsiveness; diminishing returns with half-saturation at %s per household. The <a href="report.html">full report</a> shows the methods, diagnostics and sensitivity analysis.</div>
+</div>', n_pc, pct(pca_var$cumulative[n_pc]), K, auc_final,
+  pct(ASSUMP$margin), pct(ASSUMP$save_rate), pct(ASSUMP$base_growth), dol(ASSUMP$half_sat)))
+```

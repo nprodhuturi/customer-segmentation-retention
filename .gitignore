@@ -1,0 +1,6 @@
+data/
+.Rproj.user/
+.Rhistory
+.RData
+*_files/
+/.quarto/

@@ -1,0 +1,10 @@
+/*-- scss:defaults --*/
+// Don't depend on Google Fonts: renders the same offline and when embedded
+$web-font-path: false;
+$font-family-sans-serif: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$primary: #4C78A8;
+
+/*-- scss:rules --*/
+h1, h2 { font-weight: 800; letter-spacing: -0.01em; }
+table { font-size: 0.9rem; }
+.callout { border-radius: 10px; }
