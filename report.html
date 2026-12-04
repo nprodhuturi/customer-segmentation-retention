@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Nithya Prodhuturi">
-<meta name="dcterms.date" content="2026-12-02">
+<meta name="dcterms.date" content="2026-12-03">
 
 <title>Where Should the Next $1M Go?</title>
 <style>
@@ -2215,8 +2215,7 @@ vertical-align: -.125em;
   <li><a href="#budget-table" id="toc-budget-table" class="nav-link" data-scroll-target="#budget-table">2.1 Budget table</a></li>
   <li><a href="#why-this-allocation-and-why-not-equal" id="toc-why-this-allocation-and-why-not-equal" class="nav-link" data-scroll-target="#why-this-allocation-and-why-not-equal">2.2 Why this allocation (and why not equal)</a></li>
   <li><a href="#how-robust-is-this-assumption-stress-test" id="toc-how-robust-is-this-assumption-stress-test" class="nav-link" data-scroll-target="#how-robust-is-this-assumption-stress-test">2.3 How robust is this? (assumption stress test)</a></li>
-  <li><a href="#interactive-budget-simulator" id="toc-interactive-budget-simulator" class="nav-link" data-scroll-target="#interactive-budget-simulator">2.4 Interactive budget simulator</a></li>
-  <li><a href="#measuring-whether-the-spending-caused-purchases" id="toc-measuring-whether-the-spending-caused-purchases" class="nav-link" data-scroll-target="#measuring-whether-the-spending-caused-purchases">2.5 Measuring whether the spending <em>caused</em> purchases</a></li>
+  <li><a href="#measuring-whether-the-spending-caused-purchases" id="toc-measuring-whether-the-spending-caused-purchases" class="nav-link" data-scroll-target="#measuring-whether-the-spending-caused-purchases">2.4 Measuring whether the spending <em>caused</em> purchases</a></li>
   </ul></li>
   <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">3. Data and customer-level features</a></li>
   <li><a href="#pca" id="toc-pca" class="nav-link" data-scroll-target="#pca">4. PCA: the dimensions of customer behavior</a></li>
@@ -2263,7 +2262,7 @@ vertical-align: -.125em;
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 2, 2026</p>
+      <p class="date">December 3, 2026</p>
     </div>
   </div>
   
@@ -2291,7 +2290,7 @@ vertical-align: -.125em;
 </div>
 </div>
 <ul>
-<li><strong>Who our customers are.</strong> 2,446 households fall into <strong>4 segments</strong> (Core Loyal, Deal-Driven Growth, At-Risk / Fading, Light / Top-Up). The segments differ mainly in overall engagement (PC1), deal-seeking (PC2) and whether spending is fading.</li>
+<li><strong>Who our customers are.</strong> 2,446 households fall into <strong>4 segments</strong> (Core Loyal, Deal-Driven Growth, At-Risk / Fading, Light / Top-Up). The segments differ mainly in overall engagement (PC1), trip type (PC2), price sensitivity (PC3) and whether spending is fading (PC4).</li>
 <li><strong>Who will come back.</strong> 94% of households purchased again in Oct–Dec. The logistic model ranks customers well (test AUC = <strong>0.879</strong>). Its 20% lowest-scored customers contain <strong>75%</strong> of the customers who did not return.</li>
 <li><strong>Why not give the most to the highest-probability customers?</strong> <strong>Core Loyal</strong> has a predicted return rate of 99%; they will come back anyway. Under our stated assumptions, “chasing” high probabilities yields $119,669 of modeled incremental profit, compared with <strong>$120,118</strong> for the recommended plan ($100,595 for an equal split).</li>
 <li><strong>How we’ll know it worked.</strong> Each segment gets a randomized holdout group. Success is measured as <strong>incremental spend per household (treated minus control)</strong>, not as raw return rate.</li>
@@ -2510,24 +2509,8 @@ vertical-align: -.125em;
 </div>
 <p>If the boxes are narrow and don’t overlap much, the <em>ranking</em> of segments holds up even when the exact assumptions are wrong. That ranking is what I’m confident in; the exact dollar amounts are less certain.</p>
 </section>
-<section id="interactive-budget-simulator" class="level2">
-<h2 class="anchored" data-anchor-id="interactive-budget-simulator">2.4 Interactive budget simulator</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Try your own allocation
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The one-page <a href="brief.html"><strong>marketing brief</strong></a> includes an interactive simulator. Pick a starting strategy (recommended, equal, by size, or chase likely returners), drag the sliders, and watch modeled profit and the diminishing-returns curves update. It runs entirely in the browser with no internet needed.</p>
-</div>
-</div>
-</section>
 <section id="measuring-whether-the-spending-caused-purchases" class="level2">
-<h2 class="anchored" data-anchor-id="measuring-whether-the-spending-caused-purchases">2.5 Measuring whether the spending <em>caused</em> purchases</h2>
+<h2 class="anchored" data-anchor-id="measuring-whether-the-spending-caused-purchases">2.4 Measuring whether the spending <em>caused</em> purchases</h2>
 <p><strong>Design:</strong> within each segment, randomly assign <strong>80% to treatment and 20% to a holdout</strong> that receives no campaign. Run for one quarter. The causal effect is the treated − holdout difference in spend per household, and ROI = (incremental gross profit − cost) / cost.</p>
 <p><strong>Can we detect an effect?</strong> Below is the minimum detectable effect (MDE) at 80% power and α = 0.05 with a 20% holdout:</p>
 <div class="cell">
@@ -2896,11 +2879,13 @@ vertical-align: -.125em;
 </table>
 </div>
 </div>
-<p><strong>Interpretation.</strong> <!-- ✏️ Check these against YOUR loading plot and edit. --></p>
+<p><strong>Interpretation.</strong></p>
 <ul>
-<li><strong>PC1 = overall engagement / size of wallet.</strong> Spend, trips, product breadth and active weeks all load positively and with similar weight. A household high on PC1 does most of its shopping here. This is the “how much” axis.</li>
-<li><strong>PC2 = deal-seeking.</strong> Coupon use and discount rate dominate. It separates customers who respond to price from those who don’t, which is the “how they shop” axis.</li>
-<li><strong>PC3 and beyond</strong> pick up trend (Q3 share / recency, i.e. fading customers) and mix (fresh vs. private label).</li>
+<li><strong>PC1 (42% of variance) = overall engagement / size of wallet.</strong> Spend (+0.43), distinct products (+0.43), trips (+0.41) and active weeks (+0.40) all load positively with nearly equal weight. A household high on PC1 does most of its shopping here. This is the “how much” axis, and it carries far more variance than any other component.</li>
+<li><strong>PC2 (12%) = trip type: big stock-up vs. small budget top-up.</strong> Average basket (−0.55), coupon-basket share (−0.49) and fresh share (−0.32) pull one way; private-label share (+0.34) pulls the other. Low PC2 means large baskets with coupons and fresh food; high PC2 means small, private-label trips.</li>
+<li><strong>PC3 (10%) = price sensitivity / deal-seeking.</strong> Discount rate dominates (+0.71), with private-label (+0.45) and coupon-basket share (+0.39).</li>
+<li><strong>PC4 (10%) = fading activity.</strong> A low share of spend in Q3 (−0.86) and longer recency (+0.43): customers whose shopping dropped off over the summer, the At-Risk signal.</li>
+<li><strong>PC5 (9%) = fresh-food focus</strong> (fresh share +0.85).</li>
 </ul>
 <p>PCA confirms the redundancy concern: spend, trips, products and weeks are largely <strong>one</strong> underlying behavior. Clustering on the raw variables would effectively count engagement four times.</p>
 </section>
@@ -3272,7 +3257,7 @@ vertical-align: -.125em;
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>evidence <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Core Loyal&quot;</span> <span class="ot">=</span> <span class="st">&quot;Highest spend and trip frequency, broadest product range, high PC1. They already treat us as their main store.&quot;</span>,</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Deal-Driven Growth&quot;</span> <span class="ot">=</span> <span class="st">&quot;Mid-level spend with the highest discount and coupon use (high PC2) and above-average coupon redemption. Proven responsiveness to offers.&quot;</span>,</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Deal-Driven Growth&quot;</span> <span class="ot">=</span> <span class="st">&quot;Mid-level spend with the highest discount and coupon use and above-average coupon redemption. Proven responsiveness to offers.&quot;</span>,</span>
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;At-Risk / Fading&quot;</span> <span class="ot">=</span> <span class="st">&quot;Long time since last purchase and a falling share of spend in Q3. Lowest return rate: the relationship is ending.&quot;</span>,</span>
 <span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Light / Top-Up&quot;</span> <span class="ot">=</span> <span class="st">&quot;Low spend, small or few baskets and narrow product range. Likely does main shopping elsewhere and stops here for top-ups.&quot;</span></span>
 <span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>)</span>
@@ -3287,7 +3272,7 @@ vertical-align: -.125em;
 <span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3296,7 +3281,7 @@ vertical-align: -.125em;
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p><strong>Evidence:</strong> Highest spend and trip frequency, broadest product range, high PC1. They already treat us as their main store.</p>
 <p><strong>Numbers:</strong> median $2,199 over 9 months across 69 trips, last trip 3 days before cutoff, 99% returned in Q4.</p>
@@ -3306,7 +3291,7 @@ vertical-align: -.125em;
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3315,9 +3300,9 @@ vertical-align: -.125em;
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<p><strong>Evidence:</strong> Mid-level spend with the highest discount and coupon use (high PC2) and above-average coupon redemption. Proven responsiveness to offers.</p>
+<p><strong>Evidence:</strong> Mid-level spend with the highest discount and coupon use and above-average coupon redemption. Proven responsiveness to offers.</p>
 <p><strong>Numbers:</strong> median $639 over 9 months across 24 trips, last trip 10 days before cutoff, 97% returned in Q4.</p>
 <p><strong>Strategy:</strong> Grow. Targeted coupons in adjacent categories; cross-sell fresh and private label</p>
 <p><strong>Budget:</strong> $250,000 (25%)</p>
@@ -3325,7 +3310,7 @@ vertical-align: -.125em;
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3334,7 +3319,7 @@ vertical-align: -.125em;
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p><strong>Evidence:</strong> Long time since last purchase and a falling share of spend in Q3. Lowest return rate: the relationship is ending.</p>
 <p><strong>Numbers:</strong> median $130 over 9 months across 6 trips, last trip 86 days before cutoff, 73% returned in Q4.</p>
@@ -3344,7 +3329,7 @@ vertical-align: -.125em;
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3353,7 +3338,7 @@ vertical-align: -.125em;
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse show">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p><strong>Evidence:</strong> Low spend, small or few baskets and narrow product range. Likely does main shopping elsewhere and stops here for top-ups.</p>
 <p><strong>Numbers:</strong> median $129 over 9 months across 8 trips, last trip 14 days before cutoff, 88% returned in Q4.</p>
@@ -3713,7 +3698,7 @@ vertical-align: -.125em;
 <li><strong>Why not equal:</strong> segments differ in value, risk and responsiveness, and equal spending ignores all three.</li>
 <li><strong>Assumptions:</strong> see Section 8.</li>
 <li><strong>More information:</strong> margins, channel costs, past campaign uplift, more history.</li>
-<li><strong>Experiment:</strong> a randomized 20% holdout per segment, measuring incremental spend and ROI (Section 2.5).</li>
+<li><strong>Experiment:</strong> a randomized 20% holdout per segment, measuring incremental spend and ROI (Section 2.4).</li>
 </ol>
 </section>
 <section id="appendix-b-reproducibility" class="level1">
@@ -4279,8 +4264,8 @@ loaded via a namespace (and not attached):
 <span id="cb30-503"><a href="#cb30-503" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
 <span id="cb30-504"><a href="#cb30-504" aria-hidden="true" tabindex="-1"></a>    <span class="at">p_return =</span> <span class="fu">mean</span>(p_return),</span>
 <span id="cb30-505"><a href="#cb30-505" aria-hidden="true" tabindex="-1"></a>    <span class="at">actual_return =</span> <span class="fu">mean</span>(retained),</span>
-<span id="cb30-506"><a href="#cb30-506" aria-hidden="true" tabindex="-1"></a>    <span class="at">annual_value =</span> <span class="fu">mean</span>(annual_value),</span>
-<span id="cb30-507"><a href="#cb30-507" aria-hidden="true" tabindex="-1"></a>    <span class="at">median_annual_value =</span> <span class="fu">median</span>(annual_value),</span>
+<span id="cb30-506"><a href="#cb30-506" aria-hidden="true" tabindex="-1"></a>    <span class="at">median_annual_value =</span> <span class="fu">median</span>(annual_value),  <span class="co"># must come before annual_value is overwritten by its mean</span></span>
+<span id="cb30-507"><a href="#cb30-507" aria-hidden="true" tabindex="-1"></a>    <span class="at">annual_value =</span> <span class="fu">mean</span>(annual_value),</span>
 <span id="cb30-508"><a href="#cb30-508" aria-hidden="true" tabindex="-1"></a>    <span class="at">redeemer_rate =</span> <span class="fu">mean</span>(redeemer),</span>
 <span id="cb30-509"><a href="#cb30-509" aria-hidden="true" tabindex="-1"></a>    <span class="at">holdout_mean =</span> <span class="fu">mean</span>(holdout_spend),</span>
 <span id="cb30-510"><a href="#cb30-510" aria-hidden="true" tabindex="-1"></a>    <span class="at">holdout_sd =</span> <span class="fu">sd</span>(holdout_spend),</span>
@@ -4383,8 +4368,16 @@ loaded via a namespace (and not attached):
 <span id="cb30-607"><a href="#cb30-607" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;outputs/customer_scores.csv&quot;</span>)</span>
 <span id="cb30-608"><a href="#cb30-608" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(budget_table, <span class="st">&quot;outputs/budget_table.csv&quot;</span>)</span>
 <span id="cb30-609"><a href="#cb30-609" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(k_diag, <span class="st">&quot;outputs/k_diagnostics.csv&quot;</span>)</span>
-<span id="cb30-610"><a href="#cb30-610" aria-hidden="true" tabindex="-1"></a><span class="fu">message</span>(<span class="st">&quot;Analysis complete. Final model: &quot;</span>, final_name,</span>
-<span id="cb30-611"><a href="#cb30-611" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot; | test AUC = &quot;</span>, <span class="fu">round</span>(<span class="fu">as.numeric</span>(<span class="fu">auc</span>(roc_final)), <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb30-610"><a href="#cb30-610" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(pca_var, <span class="st">&quot;outputs/pca_explained_variance.csv&quot;</span>)</span>
+<span id="cb30-611"><a href="#cb30-611" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(loadings <span class="sc">%&gt;%</span> <span class="fu">select</span>(variable, label, PC, loading) <span class="sc">%&gt;%</span></span>
+<span id="cb30-612"><a href="#cb30-612" aria-hidden="true" tabindex="-1"></a>            <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> PC, <span class="at">values_from =</span> loading),</span>
+<span id="cb30-613"><a href="#cb30-613" aria-hidden="true" tabindex="-1"></a>          <span class="st">&quot;outputs/pca_loadings.csv&quot;</span>)</span>
+<span id="cb30-614"><a href="#cb30-614" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(model_compare, <span class="st">&quot;outputs/logistic_model_comparison.csv&quot;</span>)</span>
+<span id="cb30-615"><a href="#cb30-615" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(cutoff_table, <span class="st">&quot;outputs/logistic_test_metrics.csv&quot;</span>)</span>
+<span id="cb30-616"><a href="#cb30-616" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(seg_perf, <span class="st">&quot;outputs/logistic_performance_by_segment.csv&quot;</span>)</span>
+<span id="cb30-617"><a href="#cb30-617" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(vif_full, <span class="st">&quot;outputs/logistic_vif.csv&quot;</span>)</span>
+<span id="cb30-618"><a href="#cb30-618" aria-hidden="true" tabindex="-1"></a><span class="fu">message</span>(<span class="st">&quot;Analysis complete. Final model: &quot;</span>, final_name,</span>
+<span id="cb30-619"><a href="#cb30-619" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot; | test AUC = &quot;</span>, <span class="fu">round</span>(<span class="fu">as.numeric</span>(<span class="fu">auc</span>(roc_final)), <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <!-- -->
@@ -4892,7 +4885,7 @@ loaded via a namespace (and not attached):
 <span id="cb31-48"><a href="#cb31-48" aria-hidden="true" tabindex="-1"></a>Put the largest share of the budget, **`r dol(top_seg$allocation)` (`r pct(top_seg$pct_budget)`)**, into **`r top_seg$segment`**. Protect the most valuable customers with recognition rather than discounts, and keep low-cost contact with everyone else. Hold back a randomized **20% control group in every segment** so we can measure what the spending actually caused.</span>
 <span id="cb31-49"><a href="#cb31-49" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb31-50"><a href="#cb31-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-51"><a href="#cb31-51" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Who our customers are.** `r format(nrow(cust), big.mark = &quot;,&quot;)` households fall into **`r K` segments** (<span class="in">`r paste(levels(cust$segment), collapse = &quot;, &quot;)`</span>). The segments differ mainly in overall engagement (PC1), deal-seeking (PC2) and whether spending is fading.</span>
+<span id="cb31-51"><a href="#cb31-51" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Who our customers are.** `r format(nrow(cust), big.mark = &quot;,&quot;)` households fall into **`r K` segments** (<span class="in">`r paste(levels(cust$segment), collapse = &quot;, &quot;)`</span>). The segments differ mainly in overall engagement (PC1), trip type (PC2), price sensitivity (PC3) and whether spending is fading (PC4).</span>
 <span id="cb31-52"><a href="#cb31-52" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Who will come back.** `r pct(data_summary$retention_rate)` of households purchased again in Oct–Dec. The logistic model ranks customers well (test AUC = **`r round(auc_final, 3)`**). Its 20% lowest-scored customers contain **`r pct(gain_at_20)`** of the customers who did not return.</span>
 <span id="cb31-53"><a href="#cb31-53" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Why not give the most to the highest-probability customers?** **`r hi_p_seg$segment`** has a predicted return rate of `r pct(hi_p_seg$p_return)`; they will come back anyway. Under our stated assumptions, &quot;chasing&quot; high probabilities yields `r dol(chase_profit)` of modeled incremental profit, compared with **`r dol(rec_profit)`** for the recommended plan (<span class="in">`r dol(eq_profit)`</span> for an equal split).</span>
 <span id="cb31-54"><a href="#cb31-54" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**How we&#39;ll know it worked.** Each segment gets a randomized holdout group. Success is measured as **incremental spend per household (treated minus control)**, not as raw return rate.</span>
@@ -4972,339 +4965,333 @@ loaded via a namespace (and not attached):
 <span id="cb31-138"><a href="#cb31-138" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-139"><a href="#cb31-139" aria-hidden="true" tabindex="-1"></a>If the boxes are narrow and don&#39;t overlap much, the *ranking* of segments holds up even when the exact assumptions are wrong. That ranking is what I&#39;m confident in; the exact dollar amounts are less certain.</span>
 <span id="cb31-140"><a href="#cb31-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-141"><a href="#cb31-141" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2.4 Interactive budget simulator</span></span>
+<span id="cb31-141"><a href="#cb31-141" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2.4 Measuring whether the spending *caused* purchases</span></span>
 <span id="cb31-142"><a href="#cb31-142" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-143"><a href="#cb31-143" aria-hidden="true" tabindex="-1"></a>::: callout-tip</span>
-<span id="cb31-144"><a href="#cb31-144" aria-hidden="true" tabindex="-1"></a><span class="fu">## Try your own allocation</span></span>
-<span id="cb31-145"><a href="#cb31-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-146"><a href="#cb31-146" aria-hidden="true" tabindex="-1"></a>The one-page <span class="co">[</span><span class="ot">**marketing brief**</span><span class="co">](brief.html)</span> includes an interactive simulator. Pick a starting strategy (recommended, equal, by size, or chase likely returners), drag the sliders, and watch modeled profit and the diminishing-returns curves update. It runs entirely in the browser with no internet needed.</span>
-<span id="cb31-147"><a href="#cb31-147" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb31-148"><a href="#cb31-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-149"><a href="#cb31-149" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2.5 Measuring whether the spending *caused* purchases</span></span>
-<span id="cb31-150"><a href="#cb31-150" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-151"><a href="#cb31-151" aria-hidden="true" tabindex="-1"></a>**Design:** within each segment, randomly assign **80% to treatment and 20% to a holdout** that receives no campaign. Run for one quarter. The causal effect is the treated − holdout difference in spend per household, and ROI = (incremental gross profit − cost) / cost.</span>
-<span id="cb31-152"><a href="#cb31-152" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-153"><a href="#cb31-153" aria-hidden="true" tabindex="-1"></a>**Can we detect an effect?** Below is the minimum detectable effect (MDE) at 80% power and α = 0.05 with a 20% holdout:</span>
-<span id="cb31-154"><a href="#cb31-154" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-157"><a href="#cb31-157" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-158"><a href="#cb31-158" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: experiment</span></span>
-<span id="cb31-159"><a href="#cb31-159" aria-hidden="true" tabindex="-1"></a>experiment <span class="sc">%&gt;%</span></span>
-<span id="cb31-160"><a href="#cb31-160" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">Segment =</span> segment, <span class="at">Customers =</span> n, <span class="at">Treatment =</span> treat, <span class="at">Holdout =</span> control,</span>
-<span id="cb31-161"><a href="#cb31-161" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Mean quarterly spend</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">dol</span>(quarterly_spend_mean),</span>
-<span id="cb31-162"><a href="#cb31-162" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">MDE ($/household)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">dol</span>(mde_dollars), <span class="st">`</span><span class="at">MDE (% of spend)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(mde_pct)) <span class="sc">%&gt;%</span></span>
-<span id="cb31-163"><a href="#cb31-163" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>()</span>
-<span id="cb31-164"><a href="#cb31-164" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb31-165"><a href="#cb31-165" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-166"><a href="#cb31-166" aria-hidden="true" tabindex="-1"></a>Small segments can only detect large effects. In practice the <span class="in">`r format(nrow(cust), big.mark = &quot;,&quot;)`</span> panel households stand in for a much larger customer base, and the same design applied to the full base would detect much smaller lifts. This is also why I treat the allocation as a **first-quarter test-and-learn plan**: segments that don&#39;t show measurable lift lose budget next quarter.</span>
-<span id="cb31-167"><a href="#cb31-167" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-168"><a href="#cb31-168" aria-hidden="true" tabindex="-1"></a><span class="fu"># 3. Data and customer-level features {#data}</span></span>
+<span id="cb31-143"><a href="#cb31-143" aria-hidden="true" tabindex="-1"></a>**Design:** within each segment, randomly assign **80% to treatment and 20% to a holdout** that receives no campaign. Run for one quarter. The causal effect is the treated − holdout difference in spend per household, and ROI = (incremental gross profit − cost) / cost.</span>
+<span id="cb31-144"><a href="#cb31-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-145"><a href="#cb31-145" aria-hidden="true" tabindex="-1"></a>**Can we detect an effect?** Below is the minimum detectable effect (MDE) at 80% power and α = 0.05 with a 20% holdout:</span>
+<span id="cb31-146"><a href="#cb31-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-149"><a href="#cb31-149" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-150"><a href="#cb31-150" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: experiment</span></span>
+<span id="cb31-151"><a href="#cb31-151" aria-hidden="true" tabindex="-1"></a>experiment <span class="sc">%&gt;%</span></span>
+<span id="cb31-152"><a href="#cb31-152" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">Segment =</span> segment, <span class="at">Customers =</span> n, <span class="at">Treatment =</span> treat, <span class="at">Holdout =</span> control,</span>
+<span id="cb31-153"><a href="#cb31-153" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Mean quarterly spend</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">dol</span>(quarterly_spend_mean),</span>
+<span id="cb31-154"><a href="#cb31-154" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">MDE ($/household)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">dol</span>(mde_dollars), <span class="st">`</span><span class="at">MDE (% of spend)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(mde_pct)) <span class="sc">%&gt;%</span></span>
+<span id="cb31-155"><a href="#cb31-155" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>()</span>
+<span id="cb31-156"><a href="#cb31-156" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-157"><a href="#cb31-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-158"><a href="#cb31-158" aria-hidden="true" tabindex="-1"></a>Small segments can only detect large effects. In practice the <span class="in">`r format(nrow(cust), big.mark = &quot;,&quot;)`</span> panel households stand in for a much larger customer base, and the same design applied to the full base would detect much smaller lifts. This is also why I treat the allocation as a **first-quarter test-and-learn plan**: segments that don&#39;t show measurable lift lose budget next quarter.</span>
+<span id="cb31-159"><a href="#cb31-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-160"><a href="#cb31-160" aria-hidden="true" tabindex="-1"></a><span class="fu"># 3. Data and customer-level features {#data}</span></span>
+<span id="cb31-161"><a href="#cb31-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-162"><a href="#cb31-162" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Element <span class="pp">|</span> Definition <span class="pp">|</span></span>
+<span id="cb31-163"><a href="#cb31-163" aria-hidden="true" tabindex="-1"></a><span class="pp">|------------------------------------|------------------------------------|</span></span>
+<span id="cb31-164"><a href="#cb31-164" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Unit of analysis <span class="pp">|</span> One household <span class="pp">|</span></span>
+<span id="cb31-165"><a href="#cb31-165" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Observation (feature) period <span class="pp">|</span> Jan 1 – Sep 30, 2017 <span class="pp">|</span></span>
+<span id="cb31-166"><a href="#cb31-166" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Holdout period <span class="pp">|</span> Oct 1 – Dec 31, 2017 <span class="pp">|</span></span>
+<span id="cb31-167"><a href="#cb31-167" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Outcome <span class="pp">|</span> <span class="in">`retained = 1`</span> if the household made ≥ 1 purchase in the holdout period <span class="pp">|</span></span>
+<span id="cb31-168"><a href="#cb31-168" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Population <span class="pp">|</span> Households with ≥ 1 purchase in the feature period <span class="pp">|</span></span>
 <span id="cb31-169"><a href="#cb31-169" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-170"><a href="#cb31-170" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Element <span class="pp">|</span> Definition <span class="pp">|</span></span>
-<span id="cb31-171"><a href="#cb31-171" aria-hidden="true" tabindex="-1"></a><span class="pp">|------------------------------------|------------------------------------|</span></span>
-<span id="cb31-172"><a href="#cb31-172" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Unit of analysis <span class="pp">|</span> One household <span class="pp">|</span></span>
-<span id="cb31-173"><a href="#cb31-173" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Observation (feature) period <span class="pp">|</span> Jan 1 – Sep 30, 2017 <span class="pp">|</span></span>
-<span id="cb31-174"><a href="#cb31-174" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Holdout period <span class="pp">|</span> Oct 1 – Dec 31, 2017 <span class="pp">|</span></span>
-<span id="cb31-175"><a href="#cb31-175" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Outcome <span class="pp">|</span> <span class="in">`retained = 1`</span> if the household made ≥ 1 purchase in the holdout period <span class="pp">|</span></span>
-<span id="cb31-176"><a href="#cb31-176" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Population <span class="pp">|</span> Households with ≥ 1 purchase in the feature period <span class="pp">|</span></span>
-<span id="cb31-177"><a href="#cb31-177" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-180"><a href="#cb31-180" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-181"><a href="#cb31-181" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: data-summary</span></span>
-<span id="cb31-182"><a href="#cb31-182" aria-hidden="true" tabindex="-1"></a>data_summary <span class="sc">%&gt;%</span></span>
-<span id="cb31-183"><a href="#cb31-183" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">Households =</span> scales<span class="sc">::</span><span class="fu">comma</span>(households),</span>
-<span id="cb31-184"><a href="#cb31-184" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Feature-period line items</span><span class="st">`</span> <span class="ot">=</span> scales<span class="sc">::</span><span class="fu">comma</span>(transactions_feat),</span>
-<span id="cb31-185"><a href="#cb31-185" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Holdout line items</span><span class="st">`</span> <span class="ot">=</span> scales<span class="sc">::</span><span class="fu">comma</span>(transactions_hold),</span>
-<span id="cb31-186"><a href="#cb31-186" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Return rate</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(retention_rate, <span class="dv">1</span>),</span>
-<span id="cb31-187"><a href="#cb31-187" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Have demographics</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(pct_with_demo),</span>
-<span id="cb31-188"><a href="#cb31-188" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Redeemed a coupon</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(pct_redeemers)) <span class="sc">%&gt;%</span> <span class="fu">kable</span>()</span>
-<span id="cb31-189"><a href="#cb31-189" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb31-190"><a href="#cb31-190" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-191"><a href="#cb31-191" aria-hidden="true" tabindex="-1"></a>**Data decisions.**</span>
-<span id="cb31-192"><a href="#cb31-192" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-193"><a href="#cb31-193" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>I used the **full transaction file** (<span class="in">`get_transactions()`</span>), not <span class="in">`transactions_sample`</span>. The sample is a random \~75k line items, so a household could look &quot;not retained&quot; just because its holdout purchases weren&#39;t sampled.</span>
-<span id="cb31-194"><a href="#cb31-194" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Returns and zero-value rows were removed.</span>
-<span id="cb31-195"><a href="#cb31-195" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>All features use only feature-period data, so nothing from the holdout leaks into the predictors.</span>
-<span id="cb31-196"><a href="#cb31-196" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Demographics exist for only about one third of households. I used them to **describe** segments, not to build them, so most customers aren&#39;t dropped and segments don&#39;t depend on protected attributes.</span>
-<span id="cb31-197"><a href="#cb31-197" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-198"><a href="#cb31-198" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Feature <span class="pp">|</span> Definition <span class="pp">|</span> Why it matters <span class="pp">|</span></span>
-<span id="cb31-199"><a href="#cb31-199" aria-hidden="true" tabindex="-1"></a><span class="pp">|------------------------|------------------------|------------------------|</span></span>
-<span id="cb31-200"><a href="#cb31-200" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`recency`</span> <span class="pp">|</span> Days from last purchase to Sep 30 <span class="pp">|</span> Recent = engaged <span class="pp">|</span></span>
-<span id="cb31-201"><a href="#cb31-201" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`frequency`</span> <span class="pp">|</span> Distinct baskets (trips) <span class="pp">|</span> Habit / loyalty <span class="pp">|</span></span>
-<span id="cb31-202"><a href="#cb31-202" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`monetary`</span> <span class="pp">|</span> Total spend <span class="pp">|</span> Historical value <span class="pp">|</span></span>
-<span id="cb31-203"><a href="#cb31-203" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`avg_basket`</span> <span class="pp">|</span> Spend per trip <span class="pp">|</span> Stock-up vs. top-up trips <span class="pp">|</span></span>
-<span id="cb31-204"><a href="#cb31-204" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`product_diversity`</span>, <span class="in">`dept_count`</span> <span class="pp">|</span> Distinct products / departments <span class="pp">|</span> Breadth of wallet share <span class="pp">|</span></span>
-<span id="cb31-205"><a href="#cb31-205" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`active_weeks`</span> <span class="pp">|</span> Weeks with ≥ 1 trip <span class="pp">|</span> Consistency <span class="pp">|</span></span>
-<span id="cb31-206"><a href="#cb31-206" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`private_share`</span> <span class="pp">|</span> Share of spend on private label <span class="pp">|</span> Price sensitivity <span class="pp">|</span></span>
-<span id="cb31-207"><a href="#cb31-207" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`discount_rate`</span>, <span class="in">`coupon_basket_share`</span> <span class="pp">|</span> Discount \$ / full price; share of trips using coupons <span class="pp">|</span> Deal-seeking <span class="pp">|</span></span>
-<span id="cb31-208"><a href="#cb31-208" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`fresh_share`</span> <span class="pp">|</span> Share of spend in produce/meat/deli/seafood <span class="pp">|</span> Primary-store signal <span class="pp">|</span></span>
-<span id="cb31-209"><a href="#cb31-209" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`q3_share`</span> <span class="pp">|</span> Share of 9-month spend that happened in Jul–Sep <span class="pp">|</span> **Trend**: low = fading <span class="pp">|</span></span>
-<span id="cb31-210"><a href="#cb31-210" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`redeemer`</span> <span class="pp">|</span> Redeemed ≥ 1 campaign coupon before Oct <span class="pp">|</span> **Marketing responsiveness** <span class="pp">|</span></span>
-<span id="cb31-211"><a href="#cb31-211" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-212"><a href="#cb31-212" aria-hidden="true" tabindex="-1"></a>Product-level data was rolled up by **department** (fresh share, department breadth) and **brand** (private vs. national). Campaign tables were used to measure responsiveness.</span>
-<span id="cb31-213"><a href="#cb31-213" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-214"><a href="#cb31-214" aria-hidden="true" tabindex="-1"></a><span class="fu"># 4. PCA: the dimensions of customer behavior {#pca}</span></span>
-<span id="cb31-215"><a href="#cb31-215" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-216"><a href="#cb31-216" aria-hidden="true" tabindex="-1"></a>Skewed variables (spend, trips, basket, product counts, recency) were log-transformed, then all 12 features were standardized before running PCA.</span>
-<span id="cb31-217"><a href="#cb31-217" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-220"><a href="#cb31-220" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-221"><a href="#cb31-221" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: scree</span></span>
-<span id="cb31-222"><a href="#cb31-222" aria-hidden="true" tabindex="-1"></a>p_scree</span>
-<span id="cb31-223"><a href="#cb31-223" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb31-224"><a href="#cb31-224" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-227"><a href="#cb31-227" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-228"><a href="#cb31-228" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: pca-variance-table</span></span>
-<span id="cb31-229"><a href="#cb31-229" aria-hidden="true" tabindex="-1"></a>pca_var <span class="sc">%&gt;%</span> <span class="fu">slice</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb31-230"><a href="#cb31-230" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">Component =</span> PC, <span class="at">Eigenvalue =</span> <span class="fu">round</span>(eigenvalue, <span class="dv">2</span>),</span>
-<span id="cb31-231"><a href="#cb31-231" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Variance explained</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(variance, <span class="dv">1</span>), <span class="st">`</span><span class="at">Cumulative</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(cumulative, <span class="dv">1</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb31-232"><a href="#cb31-232" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">&quot;Explained variance by principal component&quot;</span>)</span>
+<span id="cb31-172"><a href="#cb31-172" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-173"><a href="#cb31-173" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: data-summary</span></span>
+<span id="cb31-174"><a href="#cb31-174" aria-hidden="true" tabindex="-1"></a>data_summary <span class="sc">%&gt;%</span></span>
+<span id="cb31-175"><a href="#cb31-175" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">Households =</span> scales<span class="sc">::</span><span class="fu">comma</span>(households),</span>
+<span id="cb31-176"><a href="#cb31-176" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Feature-period line items</span><span class="st">`</span> <span class="ot">=</span> scales<span class="sc">::</span><span class="fu">comma</span>(transactions_feat),</span>
+<span id="cb31-177"><a href="#cb31-177" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Holdout line items</span><span class="st">`</span> <span class="ot">=</span> scales<span class="sc">::</span><span class="fu">comma</span>(transactions_hold),</span>
+<span id="cb31-178"><a href="#cb31-178" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Return rate</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(retention_rate, <span class="dv">1</span>),</span>
+<span id="cb31-179"><a href="#cb31-179" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Have demographics</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(pct_with_demo),</span>
+<span id="cb31-180"><a href="#cb31-180" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Redeemed a coupon</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(pct_redeemers)) <span class="sc">%&gt;%</span> <span class="fu">kable</span>()</span>
+<span id="cb31-181"><a href="#cb31-181" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-182"><a href="#cb31-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-183"><a href="#cb31-183" aria-hidden="true" tabindex="-1"></a>**Data decisions.**</span>
+<span id="cb31-184"><a href="#cb31-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-185"><a href="#cb31-185" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>I used the **full transaction file** (<span class="in">`get_transactions()`</span>), not <span class="in">`transactions_sample`</span>. The sample is a random \~75k line items, so a household could look &quot;not retained&quot; just because its holdout purchases weren&#39;t sampled.</span>
+<span id="cb31-186"><a href="#cb31-186" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Returns and zero-value rows were removed.</span>
+<span id="cb31-187"><a href="#cb31-187" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>All features use only feature-period data, so nothing from the holdout leaks into the predictors.</span>
+<span id="cb31-188"><a href="#cb31-188" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Demographics exist for only about one third of households. I used them to **describe** segments, not to build them, so most customers aren&#39;t dropped and segments don&#39;t depend on protected attributes.</span>
+<span id="cb31-189"><a href="#cb31-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-190"><a href="#cb31-190" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Feature <span class="pp">|</span> Definition <span class="pp">|</span> Why it matters <span class="pp">|</span></span>
+<span id="cb31-191"><a href="#cb31-191" aria-hidden="true" tabindex="-1"></a><span class="pp">|------------------------|------------------------|------------------------|</span></span>
+<span id="cb31-192"><a href="#cb31-192" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`recency`</span> <span class="pp">|</span> Days from last purchase to Sep 30 <span class="pp">|</span> Recent = engaged <span class="pp">|</span></span>
+<span id="cb31-193"><a href="#cb31-193" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`frequency`</span> <span class="pp">|</span> Distinct baskets (trips) <span class="pp">|</span> Habit / loyalty <span class="pp">|</span></span>
+<span id="cb31-194"><a href="#cb31-194" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`monetary`</span> <span class="pp">|</span> Total spend <span class="pp">|</span> Historical value <span class="pp">|</span></span>
+<span id="cb31-195"><a href="#cb31-195" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`avg_basket`</span> <span class="pp">|</span> Spend per trip <span class="pp">|</span> Stock-up vs. top-up trips <span class="pp">|</span></span>
+<span id="cb31-196"><a href="#cb31-196" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`product_diversity`</span>, <span class="in">`dept_count`</span> <span class="pp">|</span> Distinct products / departments <span class="pp">|</span> Breadth of wallet share <span class="pp">|</span></span>
+<span id="cb31-197"><a href="#cb31-197" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`active_weeks`</span> <span class="pp">|</span> Weeks with ≥ 1 trip <span class="pp">|</span> Consistency <span class="pp">|</span></span>
+<span id="cb31-198"><a href="#cb31-198" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`private_share`</span> <span class="pp">|</span> Share of spend on private label <span class="pp">|</span> Price sensitivity <span class="pp">|</span></span>
+<span id="cb31-199"><a href="#cb31-199" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`discount_rate`</span>, <span class="in">`coupon_basket_share`</span> <span class="pp">|</span> Discount \$ / full price; share of trips using coupons <span class="pp">|</span> Deal-seeking <span class="pp">|</span></span>
+<span id="cb31-200"><a href="#cb31-200" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`fresh_share`</span> <span class="pp">|</span> Share of spend in produce/meat/deli/seafood <span class="pp">|</span> Primary-store signal <span class="pp">|</span></span>
+<span id="cb31-201"><a href="#cb31-201" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`q3_share`</span> <span class="pp">|</span> Share of 9-month spend that happened in Jul–Sep <span class="pp">|</span> **Trend**: low = fading <span class="pp">|</span></span>
+<span id="cb31-202"><a href="#cb31-202" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`redeemer`</span> <span class="pp">|</span> Redeemed ≥ 1 campaign coupon before Oct <span class="pp">|</span> **Marketing responsiveness** <span class="pp">|</span></span>
+<span id="cb31-203"><a href="#cb31-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-204"><a href="#cb31-204" aria-hidden="true" tabindex="-1"></a>Product-level data was rolled up by **department** (fresh share, department breadth) and **brand** (private vs. national). Campaign tables were used to measure responsiveness.</span>
+<span id="cb31-205"><a href="#cb31-205" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-206"><a href="#cb31-206" aria-hidden="true" tabindex="-1"></a><span class="fu"># 4. PCA: the dimensions of customer behavior {#pca}</span></span>
+<span id="cb31-207"><a href="#cb31-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-208"><a href="#cb31-208" aria-hidden="true" tabindex="-1"></a>Skewed variables (spend, trips, basket, product counts, recency) were log-transformed, then all 12 features were standardized before running PCA.</span>
+<span id="cb31-209"><a href="#cb31-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-212"><a href="#cb31-212" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-213"><a href="#cb31-213" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: scree</span></span>
+<span id="cb31-214"><a href="#cb31-214" aria-hidden="true" tabindex="-1"></a>p_scree</span>
+<span id="cb31-215"><a href="#cb31-215" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-216"><a href="#cb31-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-219"><a href="#cb31-219" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-220"><a href="#cb31-220" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: pca-variance-table</span></span>
+<span id="cb31-221"><a href="#cb31-221" aria-hidden="true" tabindex="-1"></a>pca_var <span class="sc">%&gt;%</span> <span class="fu">slice</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb31-222"><a href="#cb31-222" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">Component =</span> PC, <span class="at">Eigenvalue =</span> <span class="fu">round</span>(eigenvalue, <span class="dv">2</span>),</span>
+<span id="cb31-223"><a href="#cb31-223" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Variance explained</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(variance, <span class="dv">1</span>), <span class="st">`</span><span class="at">Cumulative</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(cumulative, <span class="dv">1</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb31-224"><a href="#cb31-224" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">&quot;Explained variance by principal component&quot;</span>)</span>
+<span id="cb31-225"><a href="#cb31-225" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-226"><a href="#cb31-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-229"><a href="#cb31-229" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-230"><a href="#cb31-230" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: loadings</span></span>
+<span id="cb31-231"><a href="#cb31-231" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 6</span></span>
+<span id="cb31-232"><a href="#cb31-232" aria-hidden="true" tabindex="-1"></a>p_loadings</span>
 <span id="cb31-233"><a href="#cb31-233" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb31-234"><a href="#cb31-234" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-237"><a href="#cb31-237" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-238"><a href="#cb31-238" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: loadings</span></span>
-<span id="cb31-239"><a href="#cb31-239" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 6</span></span>
-<span id="cb31-240"><a href="#cb31-240" aria-hidden="true" tabindex="-1"></a>p_loadings</span>
-<span id="cb31-241"><a href="#cb31-241" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb31-242"><a href="#cb31-242" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-245"><a href="#cb31-245" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-246"><a href="#cb31-246" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: top-loadings</span></span>
-<span id="cb31-247"><a href="#cb31-247" aria-hidden="true" tabindex="-1"></a>top_loadings <span class="sc">%&gt;%</span> <span class="fu">rename</span>(<span class="at">Component =</span> PC, <span class="st">`</span><span class="at">Strongest loadings</span><span class="st">`</span> <span class="ot">=</span> top) <span class="sc">%&gt;%</span> <span class="fu">kable</span>()</span>
-<span id="cb31-248"><a href="#cb31-248" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-238"><a href="#cb31-238" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: top-loadings</span></span>
+<span id="cb31-239"><a href="#cb31-239" aria-hidden="true" tabindex="-1"></a>top_loadings <span class="sc">%&gt;%</span> <span class="fu">rename</span>(<span class="at">Component =</span> PC, <span class="st">`</span><span class="at">Strongest loadings</span><span class="st">`</span> <span class="ot">=</span> top) <span class="sc">%&gt;%</span> <span class="fu">kable</span>()</span>
+<span id="cb31-240"><a href="#cb31-240" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-241"><a href="#cb31-241" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-242"><a href="#cb31-242" aria-hidden="true" tabindex="-1"></a>**Interpretation.**</span>
+<span id="cb31-243"><a href="#cb31-243" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-244"><a href="#cb31-244" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**PC1 (42% of variance) = overall engagement / size of wallet.** Spend (+0.43), distinct products (+0.43), trips (+0.41) and active weeks (+0.40) all load positively with nearly equal weight. A household high on PC1 does most of its shopping here. This is the &quot;how much&quot; axis, and it carries far more variance than any other component.</span>
+<span id="cb31-245"><a href="#cb31-245" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**PC2 (12%) = trip type: big stock-up vs. small budget top-up.** Average basket (−0.55), coupon-basket share (−0.49) and fresh share (−0.32) pull one way; private-label share (+0.34) pulls the other. Low PC2 means large baskets with coupons and fresh food; high PC2 means small, private-label trips.</span>
+<span id="cb31-246"><a href="#cb31-246" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**PC3 (10%) = price sensitivity / deal-seeking.** Discount rate dominates (+0.71), with private-label (+0.45) and coupon-basket share (+0.39).</span>
+<span id="cb31-247"><a href="#cb31-247" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**PC4 (10%) = fading activity.** A low share of spend in Q3 (−0.86) and longer recency (+0.43): customers whose shopping dropped off over the summer, the At-Risk signal.</span>
+<span id="cb31-248"><a href="#cb31-248" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**PC5 (9%) = fresh-food focus** (fresh share +0.85).</span>
 <span id="cb31-249"><a href="#cb31-249" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-250"><a href="#cb31-250" aria-hidden="true" tabindex="-1"></a>**Interpretation.** <span class="co">&lt;!-- ✏️ Check these against YOUR loading plot and edit. --&gt;</span></span>
+<span id="cb31-250"><a href="#cb31-250" aria-hidden="true" tabindex="-1"></a>PCA confirms the redundancy concern: spend, trips, products and weeks are largely **one** underlying behavior. Clustering on the raw variables would effectively count engagement four times.</span>
 <span id="cb31-251"><a href="#cb31-251" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-252"><a href="#cb31-252" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**PC1 = overall engagement / size of wallet.** Spend, trips, product breadth and active weeks all load positively and with similar weight. A household high on PC1 does most of its shopping here. This is the &quot;how much&quot; axis.</span>
-<span id="cb31-253"><a href="#cb31-253" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**PC2 = deal-seeking.** Coupon use and discount rate dominate. It separates customers who respond to price from those who don&#39;t, which is the &quot;how they shop&quot; axis.</span>
-<span id="cb31-254"><a href="#cb31-254" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**PC3 and beyond** pick up trend (Q3 share / recency, i.e. fading customers) and mix (fresh vs. private label).</span>
+<span id="cb31-252"><a href="#cb31-252" aria-hidden="true" tabindex="-1"></a><span class="fu"># 5. K-means clustering and the choice of k {#kmeans}</span></span>
+<span id="cb31-253"><a href="#cb31-253" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-254"><a href="#cb31-254" aria-hidden="true" tabindex="-1"></a>Clustering used the first **`r n_pc` PC scores** (<span class="in">`r pct(pca_var$cumulative[n_pc])`</span> of variance), with <span class="in">`nstart = 50`</span> random starts.</span>
 <span id="cb31-255"><a href="#cb31-255" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-256"><a href="#cb31-256" aria-hidden="true" tabindex="-1"></a>PCA confirms the redundancy concern: spend, trips, products and weeks are largely **one** underlying behavior. Clustering on the raw variables would effectively count engagement four times.</span>
-<span id="cb31-257"><a href="#cb31-257" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-258"><a href="#cb31-258" aria-hidden="true" tabindex="-1"></a><span class="fu"># 5. K-means clustering and the choice of k {#kmeans}</span></span>
-<span id="cb31-259"><a href="#cb31-259" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-260"><a href="#cb31-260" aria-hidden="true" tabindex="-1"></a>Clustering used the first **`r n_pc` PC scores** (<span class="in">`r pct(pca_var$cumulative[n_pc])`</span> of variance), with <span class="in">`nstart = 50`</span> random starts.</span>
-<span id="cb31-261"><a href="#cb31-261" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-264"><a href="#cb31-264" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-265"><a href="#cb31-265" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: k-diagnostics</span></span>
-<span id="cb31-266"><a href="#cb31-266" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5</span></span>
-<span id="cb31-267"><a href="#cb31-267" aria-hidden="true" tabindex="-1"></a>p_kdiag</span>
-<span id="cb31-268"><a href="#cb31-268" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb31-269"><a href="#cb31-269" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-272"><a href="#cb31-272" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-273"><a href="#cb31-273" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: k-table</span></span>
-<span id="cb31-274"><a href="#cb31-274" aria-hidden="true" tabindex="-1"></a>k_diag <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">avg_silhouette =</span> <span class="fu">round</span>(avg_silhouette, <span class="dv">3</span>), <span class="at">stability_ari =</span> <span class="fu">round</span>(stability_ari, <span class="dv">3</span>),</span>
-<span id="cb31-275"><a href="#cb31-275" aria-hidden="true" tabindex="-1"></a>                  <span class="at">smallest_cluster_pct =</span> <span class="fu">pct</span>(smallest_cluster_pct, <span class="dv">1</span>), <span class="at">total_wss =</span> <span class="fu">round</span>(total_wss)) <span class="sc">%&gt;%</span></span>
-<span id="cb31-276"><a href="#cb31-276" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="st">`</span><span class="at">Total within SS</span><span class="st">`</span> <span class="ot">=</span> total_wss, <span class="st">`</span><span class="at">Avg silhouette</span><span class="st">`</span> <span class="ot">=</span> avg_silhouette,</span>
-<span id="cb31-277"><a href="#cb31-277" aria-hidden="true" tabindex="-1"></a>         <span class="st">`</span><span class="at">Stability (ARI)</span><span class="st">`</span> <span class="ot">=</span> stability_ari, <span class="st">`</span><span class="at">Smallest cluster</span><span class="st">`</span> <span class="ot">=</span> smallest_cluster_pct) <span class="sc">%&gt;%</span> <span class="fu">kable</span>()</span>
-<span id="cb31-278"><a href="#cb31-278" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-258"><a href="#cb31-258" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-259"><a href="#cb31-259" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: k-diagnostics</span></span>
+<span id="cb31-260"><a href="#cb31-260" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5</span></span>
+<span id="cb31-261"><a href="#cb31-261" aria-hidden="true" tabindex="-1"></a>p_kdiag</span>
+<span id="cb31-262"><a href="#cb31-262" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-263"><a href="#cb31-263" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-266"><a href="#cb31-266" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-267"><a href="#cb31-267" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: k-table</span></span>
+<span id="cb31-268"><a href="#cb31-268" aria-hidden="true" tabindex="-1"></a>k_diag <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">avg_silhouette =</span> <span class="fu">round</span>(avg_silhouette, <span class="dv">3</span>), <span class="at">stability_ari =</span> <span class="fu">round</span>(stability_ari, <span class="dv">3</span>),</span>
+<span id="cb31-269"><a href="#cb31-269" aria-hidden="true" tabindex="-1"></a>                  <span class="at">smallest_cluster_pct =</span> <span class="fu">pct</span>(smallest_cluster_pct, <span class="dv">1</span>), <span class="at">total_wss =</span> <span class="fu">round</span>(total_wss)) <span class="sc">%&gt;%</span></span>
+<span id="cb31-270"><a href="#cb31-270" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="st">`</span><span class="at">Total within SS</span><span class="st">`</span> <span class="ot">=</span> total_wss, <span class="st">`</span><span class="at">Avg silhouette</span><span class="st">`</span> <span class="ot">=</span> avg_silhouette,</span>
+<span id="cb31-271"><a href="#cb31-271" aria-hidden="true" tabindex="-1"></a>         <span class="st">`</span><span class="at">Stability (ARI)</span><span class="st">`</span> <span class="ot">=</span> stability_ari, <span class="st">`</span><span class="at">Smallest cluster</span><span class="st">`</span> <span class="ot">=</span> smallest_cluster_pct) <span class="sc">%&gt;%</span> <span class="fu">kable</span>()</span>
+<span id="cb31-272"><a href="#cb31-272" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-273"><a href="#cb31-273" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-274"><a href="#cb31-274" aria-hidden="true" tabindex="-1"></a>**Why k = `r K`.** <span class="co">&lt;!-- ✏️ Edit to match your diagnostics. --&gt;</span></span>
+<span id="cb31-275"><a href="#cb31-275" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-276"><a href="#cb31-276" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>k = <span class="in">`r K`</span> has a silhouette of <span class="in">`r round(k_diag$avg_silhouette[k_diag$k == K], 3)`</span>.</span>
+<span id="cb31-277"><a href="#cb31-277" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Its **stability** across 80% subsamples is an adjusted Rand index of <span class="in">`r round(k_diag$stability_ari[k_diag$k == K], 3)`</span>, where 1 means identical clusters every time.</span>
+<span id="cb31-278"><a href="#cb31-278" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Its smallest cluster still holds <span class="in">`r pct(k_diag$smallest_cluster_pct[k_diag$k == K], 1)`</span> of customers, so every group is large enough to receive its own campaign.</span>
 <span id="cb31-279"><a href="#cb31-279" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-280"><a href="#cb31-280" aria-hidden="true" tabindex="-1"></a>**Why k = `r K`.** <span class="co">&lt;!-- ✏️ Edit to match your diagnostics. --&gt;</span></span>
+<span id="cb31-280"><a href="#cb31-280" aria-hidden="true" tabindex="-1"></a>Smaller k merges groups that need different actions. Larger k mostly splits existing groups without creating a new strategy, and it produces smaller and less stable clusters.</span>
 <span id="cb31-281"><a href="#cb31-281" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-282"><a href="#cb31-282" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>k = <span class="in">`r K`</span> has a silhouette of <span class="in">`r round(k_diag$avg_silhouette[k_diag$k == K], 3)`</span>.</span>
-<span id="cb31-283"><a href="#cb31-283" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Its **stability** across 80% subsamples is an adjusted Rand index of <span class="in">`r round(k_diag$stability_ari[k_diag$k == K], 3)`</span>, where 1 means identical clusters every time.</span>
-<span id="cb31-284"><a href="#cb31-284" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Its smallest cluster still holds <span class="in">`r pct(k_diag$smallest_cluster_pct[k_diag$k == K], 1)`</span> of customers, so every group is large enough to receive its own campaign.</span>
-<span id="cb31-285"><a href="#cb31-285" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-286"><a href="#cb31-286" aria-hidden="true" tabindex="-1"></a>Smaller k merges groups that need different actions. Larger k mostly splits existing groups without creating a new strategy, and it produces smaller and less stable clusters.</span>
-<span id="cb31-287"><a href="#cb31-287" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-290"><a href="#cb31-290" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-291"><a href="#cb31-291" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: seg-map</span></span>
-<span id="cb31-292"><a href="#cb31-292" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 6</span></span>
-<span id="cb31-293"><a href="#cb31-293" aria-hidden="true" tabindex="-1"></a>p_seg_map</span>
-<span id="cb31-294"><a href="#cb31-294" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb31-295"><a href="#cb31-295" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-296"><a href="#cb31-296" aria-hidden="true" tabindex="-1"></a><span class="fu"># 6. From clusters to business segments {#segments}</span></span>
-<span id="cb31-297"><a href="#cb31-297" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-300"><a href="#cb31-300" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-301"><a href="#cb31-301" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: seg-heat</span></span>
-<span id="cb31-302"><a href="#cb31-302" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5.5</span></span>
-<span id="cb31-303"><a href="#cb31-303" aria-hidden="true" tabindex="-1"></a>p_seg_heat</span>
-<span id="cb31-304"><a href="#cb31-304" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb31-305"><a href="#cb31-305" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-308"><a href="#cb31-308" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-309"><a href="#cb31-309" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: profile-table</span></span>
-<span id="cb31-310"><a href="#cb31-310" aria-hidden="true" tabindex="-1"></a>profile <span class="sc">%&gt;%</span></span>
-<span id="cb31-311"><a href="#cb31-311" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">Cluster =</span> cluster, <span class="at">Segment =</span> segment, <span class="at">Customers =</span> customers, <span class="st">`</span><span class="at">%</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(pct),</span>
-<span id="cb31-312"><a href="#cb31-312" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Recency (days)</span><span class="st">`</span> <span class="ot">=</span> recency, <span class="at">Trips =</span> frequency, <span class="at">Spend =</span> <span class="fu">dol</span>(monetary),</span>
-<span id="cb31-313"><a href="#cb31-313" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Avg basket</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">dol</span>(avg_basket), <span class="st">`</span><span class="at">Discount rate</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(discount_rate, <span class="dv">1</span>),</span>
-<span id="cb31-314"><a href="#cb31-314" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Q3 share</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(q3_share), <span class="st">`</span><span class="at">Coupon redeemers</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(redeemer_rate),</span>
-<span id="cb31-315"><a href="#cb31-315" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Return rate</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(return_rate, <span class="dv">1</span>), <span class="at">PC1 =</span> <span class="fu">round</span>(PC1, <span class="dv">2</span>), <span class="at">PC2 =</span> <span class="fu">round</span>(PC2, <span class="dv">2</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb31-316"><a href="#cb31-316" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>()</span>
-<span id="cb31-317"><a href="#cb31-317" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb31-318"><a href="#cb31-318" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-319"><a href="#cb31-319" aria-hidden="true" tabindex="-1"></a><span class="fu">## Who is in each segment? (demographics)</span></span>
-<span id="cb31-320"><a href="#cb31-320" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-321"><a href="#cb31-321" aria-hidden="true" tabindex="-1"></a>Demographics are available for only about a third of households, so they **describe** the segments rather than define them. This also keeps targeting decisions based on behavior, not on age or income.</span>
-<span id="cb31-322"><a href="#cb31-322" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-325"><a href="#cb31-325" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-326"><a href="#cb31-326" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: demo-profile</span></span>
-<span id="cb31-327"><a href="#cb31-327" aria-hidden="true" tabindex="-1"></a>demo_profile <span class="sc">%&gt;%</span></span>
-<span id="cb31-328"><a href="#cb31-328" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">Segment =</span> segment,</span>
-<span id="cb31-329"><a href="#cb31-329" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">With demographics</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">paste0</span>(with_demographics, <span class="st">&quot; (&quot;</span>, <span class="fu">pct</span>(pct_with_demographics), <span class="st">&quot;)&quot;</span>),</span>
-<span id="cb31-330"><a href="#cb31-330" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Median household size</span><span class="st">`</span> <span class="ot">=</span> median_household_size,</span>
-<span id="cb31-331"><a href="#cb31-331" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Have kids</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">ifelse</span>(<span class="fu">is.na</span>(pct_with_kids), <span class="st">&quot;&quot;</span>, <span class="fu">pct</span>(pct_with_kids)),</span>
-<span id="cb31-332"><a href="#cb31-332" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Most common age</span><span class="st">`</span> <span class="ot">=</span> most_common_age,</span>
-<span id="cb31-333"><a href="#cb31-333" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Most common income</span><span class="st">`</span> <span class="ot">=</span> most_common_income) <span class="sc">%&gt;%</span></span>
-<span id="cb31-334"><a href="#cb31-334" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>()</span>
-<span id="cb31-335"><a href="#cb31-335" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb31-336"><a href="#cb31-336" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-339"><a href="#cb31-339" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-340"><a href="#cb31-340" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: size-spend</span></span>
-<span id="cb31-341"><a href="#cb31-341" aria-hidden="true" tabindex="-1"></a>size_spend <span class="sc">%&gt;%</span></span>
-<span id="cb31-342"><a href="#cb31-342" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="st">`</span><span class="at">Household size</span><span class="st">`</span> <span class="ot">=</span> household_size, <span class="at">Households =</span> households,</span>
-<span id="cb31-343"><a href="#cb31-343" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Median annual spend</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">dol</span>(median_annual_spend), <span class="st">`</span><span class="at">Return rate</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(return_rate)) <span class="sc">%&gt;%</span></span>
-<span id="cb31-344"><a href="#cb31-344" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">&quot;Family size vs. spending (households with demographics)&quot;</span>)</span>
-<span id="cb31-345"><a href="#cb31-345" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb31-346"><a href="#cb31-346" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-347"><a href="#cb31-347" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- ✏️ One sentence: do larger households spend more? Does any segment skew toward families or a particular income band? --&gt;</span></span>
-<span id="cb31-348"><a href="#cb31-348" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-349"><a href="#cb31-349" aria-hidden="true" tabindex="-1"></a><span class="fu">## Segment personas</span></span>
-<span id="cb31-350"><a href="#cb31-350" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-353"><a href="#cb31-353" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-354"><a href="#cb31-354" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: personas</span></span>
-<span id="cb31-355"><a href="#cb31-355" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
-<span id="cb31-356"><a href="#cb31-356" aria-hidden="true" tabindex="-1"></a>evidence <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb31-357"><a href="#cb31-357" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Core Loyal&quot;</span> <span class="ot">=</span> <span class="st">&quot;Highest spend and trip frequency, broadest product range, high PC1. They already treat us as their main store.&quot;</span>,</span>
-<span id="cb31-358"><a href="#cb31-358" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Deal-Driven Growth&quot;</span> <span class="ot">=</span> <span class="st">&quot;Mid-level spend with the highest discount and coupon use (high PC2) and above-average coupon redemption. Proven responsiveness to offers.&quot;</span>,</span>
-<span id="cb31-359"><a href="#cb31-359" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;At-Risk / Fading&quot;</span> <span class="ot">=</span> <span class="st">&quot;Long time since last purchase and a falling share of spend in Q3. Lowest return rate: the relationship is ending.&quot;</span>,</span>
-<span id="cb31-360"><a href="#cb31-360" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Light / Top-Up&quot;</span> <span class="ot">=</span> <span class="st">&quot;Low spend, small or few baskets and narrow product range. Likely does main shopping elsewhere and stops here for top-ups.&quot;</span></span>
-<span id="cb31-361"><a href="#cb31-361" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb31-362"><a href="#cb31-362" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(profile))) {</span>
-<span id="cb31-363"><a href="#cb31-363" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> profile[i, ]; b <span class="ot">&lt;-</span> budget_table[budget_table<span class="sc">$</span>segment <span class="sc">==</span> p<span class="sc">$</span>segment, ]</span>
-<span id="cb31-364"><a href="#cb31-364" aria-hidden="true" tabindex="-1"></a>  base <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">&quot; [0-9]+$&quot;</span>, <span class="st">&quot;&quot;</span>, p<span class="sc">$</span>segment)</span>
-<span id="cb31-365"><a href="#cb31-365" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&#39;::: {.callout-tip collapse=&quot;false&quot;}</span><span class="sc">\n</span><span class="st">## %s (cluster %d): %s customers, %s</span><span class="sc">\n</span><span class="st">&#39;</span>, p<span class="sc">$</span>segment, p<span class="sc">$</span>cluster, scales<span class="sc">::</span><span class="fu">comma</span>(p<span class="sc">$</span>customers), <span class="fu">pct</span>(p<span class="sc">$</span>pct)))</span>
-<span id="cb31-366"><a href="#cb31-366" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;**Evidence:** %s</span><span class="sc">\n\n</span><span class="st">&quot;</span>, evidence[base]))</span>
-<span id="cb31-367"><a href="#cb31-367" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;**Numbers:** median %s over 9 months across %s trips, last trip %s days before cutoff, %s returned in Q4.</span><span class="sc">\n\n</span><span class="st">&quot;</span>,</span>
-<span id="cb31-368"><a href="#cb31-368" aria-hidden="true" tabindex="-1"></a>              <span class="fu">dol</span>(p<span class="sc">$</span>monetary), <span class="fu">round</span>(p<span class="sc">$</span>frequency), <span class="fu">round</span>(p<span class="sc">$</span>recency), <span class="fu">pct</span>(p<span class="sc">$</span>return_rate)))</span>
-<span id="cb31-369"><a href="#cb31-369" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;**Strategy:** %s. %s</span><span class="sc">\n\n</span><span class="st">**Budget:** %s (%s)</span><span class="sc">\n</span><span class="st">:::</span><span class="sc">\n\n</span><span class="st">&quot;</span>, b<span class="sc">$</span>goal, b<span class="sc">$</span>action, <span class="fu">dol</span>(b<span class="sc">$</span>allocation), <span class="fu">pct</span>(b<span class="sc">$</span>pct_budget)))</span>
-<span id="cb31-370"><a href="#cb31-370" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb31-371"><a href="#cb31-371" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-284"><a href="#cb31-284" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-285"><a href="#cb31-285" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: seg-map</span></span>
+<span id="cb31-286"><a href="#cb31-286" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 6</span></span>
+<span id="cb31-287"><a href="#cb31-287" aria-hidden="true" tabindex="-1"></a>p_seg_map</span>
+<span id="cb31-288"><a href="#cb31-288" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-289"><a href="#cb31-289" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-290"><a href="#cb31-290" aria-hidden="true" tabindex="-1"></a><span class="fu"># 6. From clusters to business segments {#segments}</span></span>
+<span id="cb31-291"><a href="#cb31-291" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-294"><a href="#cb31-294" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-295"><a href="#cb31-295" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: seg-heat</span></span>
+<span id="cb31-296"><a href="#cb31-296" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5.5</span></span>
+<span id="cb31-297"><a href="#cb31-297" aria-hidden="true" tabindex="-1"></a>p_seg_heat</span>
+<span id="cb31-298"><a href="#cb31-298" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-299"><a href="#cb31-299" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-302"><a href="#cb31-302" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-303"><a href="#cb31-303" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: profile-table</span></span>
+<span id="cb31-304"><a href="#cb31-304" aria-hidden="true" tabindex="-1"></a>profile <span class="sc">%&gt;%</span></span>
+<span id="cb31-305"><a href="#cb31-305" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">Cluster =</span> cluster, <span class="at">Segment =</span> segment, <span class="at">Customers =</span> customers, <span class="st">`</span><span class="at">%</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(pct),</span>
+<span id="cb31-306"><a href="#cb31-306" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Recency (days)</span><span class="st">`</span> <span class="ot">=</span> recency, <span class="at">Trips =</span> frequency, <span class="at">Spend =</span> <span class="fu">dol</span>(monetary),</span>
+<span id="cb31-307"><a href="#cb31-307" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Avg basket</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">dol</span>(avg_basket), <span class="st">`</span><span class="at">Discount rate</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(discount_rate, <span class="dv">1</span>),</span>
+<span id="cb31-308"><a href="#cb31-308" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Q3 share</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(q3_share), <span class="st">`</span><span class="at">Coupon redeemers</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(redeemer_rate),</span>
+<span id="cb31-309"><a href="#cb31-309" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Return rate</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(return_rate, <span class="dv">1</span>), <span class="at">PC1 =</span> <span class="fu">round</span>(PC1, <span class="dv">2</span>), <span class="at">PC2 =</span> <span class="fu">round</span>(PC2, <span class="dv">2</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb31-310"><a href="#cb31-310" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>()</span>
+<span id="cb31-311"><a href="#cb31-311" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-312"><a href="#cb31-312" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-313"><a href="#cb31-313" aria-hidden="true" tabindex="-1"></a><span class="fu">## Who is in each segment? (demographics)</span></span>
+<span id="cb31-314"><a href="#cb31-314" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-315"><a href="#cb31-315" aria-hidden="true" tabindex="-1"></a>Demographics are available for only about a third of households, so they **describe** the segments rather than define them. This also keeps targeting decisions based on behavior, not on age or income.</span>
+<span id="cb31-316"><a href="#cb31-316" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-319"><a href="#cb31-319" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-320"><a href="#cb31-320" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: demo-profile</span></span>
+<span id="cb31-321"><a href="#cb31-321" aria-hidden="true" tabindex="-1"></a>demo_profile <span class="sc">%&gt;%</span></span>
+<span id="cb31-322"><a href="#cb31-322" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">Segment =</span> segment,</span>
+<span id="cb31-323"><a href="#cb31-323" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">With demographics</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">paste0</span>(with_demographics, <span class="st">&quot; (&quot;</span>, <span class="fu">pct</span>(pct_with_demographics), <span class="st">&quot;)&quot;</span>),</span>
+<span id="cb31-324"><a href="#cb31-324" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Median household size</span><span class="st">`</span> <span class="ot">=</span> median_household_size,</span>
+<span id="cb31-325"><a href="#cb31-325" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Have kids</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">ifelse</span>(<span class="fu">is.na</span>(pct_with_kids), <span class="st">&quot;&quot;</span>, <span class="fu">pct</span>(pct_with_kids)),</span>
+<span id="cb31-326"><a href="#cb31-326" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Most common age</span><span class="st">`</span> <span class="ot">=</span> most_common_age,</span>
+<span id="cb31-327"><a href="#cb31-327" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Most common income</span><span class="st">`</span> <span class="ot">=</span> most_common_income) <span class="sc">%&gt;%</span></span>
+<span id="cb31-328"><a href="#cb31-328" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>()</span>
+<span id="cb31-329"><a href="#cb31-329" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-330"><a href="#cb31-330" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-333"><a href="#cb31-333" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-334"><a href="#cb31-334" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: size-spend</span></span>
+<span id="cb31-335"><a href="#cb31-335" aria-hidden="true" tabindex="-1"></a>size_spend <span class="sc">%&gt;%</span></span>
+<span id="cb31-336"><a href="#cb31-336" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="st">`</span><span class="at">Household size</span><span class="st">`</span> <span class="ot">=</span> household_size, <span class="at">Households =</span> households,</span>
+<span id="cb31-337"><a href="#cb31-337" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Median annual spend</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">dol</span>(median_annual_spend), <span class="st">`</span><span class="at">Return rate</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(return_rate)) <span class="sc">%&gt;%</span></span>
+<span id="cb31-338"><a href="#cb31-338" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">&quot;Family size vs. spending (households with demographics)&quot;</span>)</span>
+<span id="cb31-339"><a href="#cb31-339" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-340"><a href="#cb31-340" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-341"><a href="#cb31-341" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- ✏️ One sentence: do larger households spend more? Does any segment skew toward families or a particular income band? --&gt;</span></span>
+<span id="cb31-342"><a href="#cb31-342" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-343"><a href="#cb31-343" aria-hidden="true" tabindex="-1"></a><span class="fu">## Segment personas</span></span>
+<span id="cb31-344"><a href="#cb31-344" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-347"><a href="#cb31-347" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-348"><a href="#cb31-348" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: personas</span></span>
+<span id="cb31-349"><a href="#cb31-349" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
+<span id="cb31-350"><a href="#cb31-350" aria-hidden="true" tabindex="-1"></a>evidence <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb31-351"><a href="#cb31-351" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Core Loyal&quot;</span> <span class="ot">=</span> <span class="st">&quot;Highest spend and trip frequency, broadest product range, high PC1. They already treat us as their main store.&quot;</span>,</span>
+<span id="cb31-352"><a href="#cb31-352" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Deal-Driven Growth&quot;</span> <span class="ot">=</span> <span class="st">&quot;Mid-level spend with the highest discount and coupon use and above-average coupon redemption. Proven responsiveness to offers.&quot;</span>,</span>
+<span id="cb31-353"><a href="#cb31-353" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;At-Risk / Fading&quot;</span> <span class="ot">=</span> <span class="st">&quot;Long time since last purchase and a falling share of spend in Q3. Lowest return rate: the relationship is ending.&quot;</span>,</span>
+<span id="cb31-354"><a href="#cb31-354" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Light / Top-Up&quot;</span> <span class="ot">=</span> <span class="st">&quot;Low spend, small or few baskets and narrow product range. Likely does main shopping elsewhere and stops here for top-ups.&quot;</span></span>
+<span id="cb31-355"><a href="#cb31-355" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb31-356"><a href="#cb31-356" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(profile))) {</span>
+<span id="cb31-357"><a href="#cb31-357" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> profile[i, ]; b <span class="ot">&lt;-</span> budget_table[budget_table<span class="sc">$</span>segment <span class="sc">==</span> p<span class="sc">$</span>segment, ]</span>
+<span id="cb31-358"><a href="#cb31-358" aria-hidden="true" tabindex="-1"></a>  base <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">&quot; [0-9]+$&quot;</span>, <span class="st">&quot;&quot;</span>, p<span class="sc">$</span>segment)</span>
+<span id="cb31-359"><a href="#cb31-359" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&#39;::: {.callout-tip collapse=&quot;false&quot;}</span><span class="sc">\n</span><span class="st">## %s (cluster %d): %s customers, %s</span><span class="sc">\n</span><span class="st">&#39;</span>, p<span class="sc">$</span>segment, p<span class="sc">$</span>cluster, scales<span class="sc">::</span><span class="fu">comma</span>(p<span class="sc">$</span>customers), <span class="fu">pct</span>(p<span class="sc">$</span>pct)))</span>
+<span id="cb31-360"><a href="#cb31-360" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;**Evidence:** %s</span><span class="sc">\n\n</span><span class="st">&quot;</span>, evidence[base]))</span>
+<span id="cb31-361"><a href="#cb31-361" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;**Numbers:** median %s over 9 months across %s trips, last trip %s days before cutoff, %s returned in Q4.</span><span class="sc">\n\n</span><span class="st">&quot;</span>,</span>
+<span id="cb31-362"><a href="#cb31-362" aria-hidden="true" tabindex="-1"></a>              <span class="fu">dol</span>(p<span class="sc">$</span>monetary), <span class="fu">round</span>(p<span class="sc">$</span>frequency), <span class="fu">round</span>(p<span class="sc">$</span>recency), <span class="fu">pct</span>(p<span class="sc">$</span>return_rate)))</span>
+<span id="cb31-363"><a href="#cb31-363" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;**Strategy:** %s. %s</span><span class="sc">\n\n</span><span class="st">**Budget:** %s (%s)</span><span class="sc">\n</span><span class="st">:::</span><span class="sc">\n\n</span><span class="st">&quot;</span>, b<span class="sc">$</span>goal, b<span class="sc">$</span>action, <span class="fu">dol</span>(b<span class="sc">$</span>allocation), <span class="fu">pct</span>(b<span class="sc">$</span>pct_budget)))</span>
+<span id="cb31-364"><a href="#cb31-364" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb31-365"><a href="#cb31-365" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-366"><a href="#cb31-366" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-367"><a href="#cb31-367" aria-hidden="true" tabindex="-1"></a>**Clusters vs. segments.** The clusters are a mathematical output: groups of nearby points in PC space. The segments are a **business decision** layered on top. I named each cluster from its full profile rather than any single metric, and checked that each name implies a *different* marketing action. If two clusters had called for the same action, I would have merged them into one segment.</span>
+<span id="cb31-368"><a href="#cb31-368" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-369"><a href="#cb31-369" aria-hidden="true" tabindex="-1"></a><span class="fu"># 7. Logistic regression: who will return? {#logit}</span></span>
+<span id="cb31-370"><a href="#cb31-370" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-371"><a href="#cb31-371" aria-hidden="true" tabindex="-1"></a>**Setup.** The data was split 75/25 into training and test sets, stratified by outcome. Four candidate models were compared with 5-fold cross-validated AUC on the training set. The test set was used **only once**, for the final evaluation.</span>
 <span id="cb31-372"><a href="#cb31-372" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-373"><a href="#cb31-373" aria-hidden="true" tabindex="-1"></a>**Clusters vs. segments.** The clusters are a mathematical output: groups of nearby points in PC space. The segments are a **business decision** layered on top. I named each cluster from its full profile rather than any single metric, and checked that each name implies a *different* marketing action. If two clusters had called for the same action, I would have merged them into one segment.</span>
-<span id="cb31-374"><a href="#cb31-374" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-375"><a href="#cb31-375" aria-hidden="true" tabindex="-1"></a><span class="fu"># 7. Logistic regression: who will return? {#logit}</span></span>
-<span id="cb31-376"><a href="#cb31-376" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-377"><a href="#cb31-377" aria-hidden="true" tabindex="-1"></a>**Setup.** The data was split 75/25 into training and test sets, stratified by outcome. Four candidate models were compared with 5-fold cross-validated AUC on the training set. The test set was used **only once**, for the final evaluation.</span>
-<span id="cb31-378"><a href="#cb31-378" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-381"><a href="#cb31-381" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-382"><a href="#cb31-382" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: model-compare</span></span>
-<span id="cb31-383"><a href="#cb31-383" aria-hidden="true" tabindex="-1"></a>model_compare <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(AIC, cv_auc, test_auc), <span class="sc">~</span> <span class="fu">round</span>(.x, <span class="dv">3</span>))) <span class="sc">%&gt;%</span></span>
-<span id="cb31-384"><a href="#cb31-384" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">Model =</span> model, <span class="at">Terms =</span> n_terms, <span class="st">`</span><span class="at">CV AUC (train)</span><span class="st">`</span> <span class="ot">=</span> cv_auc, <span class="st">`</span><span class="at">Test AUC</span><span class="st">`</span> <span class="ot">=</span> test_auc) <span class="sc">%&gt;%</span> <span class="fu">kable</span>()</span>
-<span id="cb31-385"><a href="#cb31-385" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb31-386"><a href="#cb31-386" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-387"><a href="#cb31-387" aria-hidden="true" tabindex="-1"></a>The final model is **`r final_name`**: it has the best cross-validated AUC, with ties broken in favor of fewer terms.</span>
-<span id="cb31-388"><a href="#cb31-388" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-391"><a href="#cb31-391" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-392"><a href="#cb31-392" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: roc-calib</span></span>
-<span id="cb31-393"><a href="#cb31-393" aria-hidden="true" tabindex="-1"></a><span class="co">#| layout-ncol: 2</span></span>
-<span id="cb31-394"><a href="#cb31-394" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 6</span></span>
-<span id="cb31-395"><a href="#cb31-395" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5.5</span></span>
-<span id="cb31-396"><a href="#cb31-396" aria-hidden="true" tabindex="-1"></a>p_roc</span>
-<span id="cb31-397"><a href="#cb31-397" aria-hidden="true" tabindex="-1"></a>p_calib</span>
-<span id="cb31-398"><a href="#cb31-398" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb31-399"><a href="#cb31-399" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-400"><a href="#cb31-400" aria-hidden="true" tabindex="-1"></a>**Calibration.** Across deciles of predicted probability, the largest gap between predicted and observed return rates is **`r pct(max(abs(calib$predicted - calib$observed)), 1)`**, so the probabilities can be read as real likelihoods and used directly in the budget model, not just to rank customers.</span>
-<span id="cb31-401"><a href="#cb31-401" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-404"><a href="#cb31-404" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-405"><a href="#cb31-405" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: odds-ratios</span></span>
-<span id="cb31-406"><a href="#cb31-406" aria-hidden="true" tabindex="-1"></a>p_or</span>
-<span id="cb31-407"><a href="#cb31-407" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb31-408"><a href="#cb31-408" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-409"><a href="#cb31-409" aria-hidden="true" tabindex="-1"></a><span class="fu">## Cutoff choice</span></span>
-<span id="cb31-410"><a href="#cb31-410" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-413"><a href="#cb31-413" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-414"><a href="#cb31-414" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: cutoffs</span></span>
-<span id="cb31-415"><a href="#cb31-415" aria-hidden="true" tabindex="-1"></a>cutoff_table <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="sc">-</span>rule, <span class="sc">~</span> <span class="fu">round</span>(.x, <span class="dv">3</span>))) <span class="sc">%&gt;%</span> <span class="fu">rename</span>(<span class="at">Rule =</span> rule) <span class="sc">%&gt;%</span> <span class="fu">kable</span>()</span>
-<span id="cb31-416"><a href="#cb31-416" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb31-417"><a href="#cb31-417" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-418"><a href="#cb31-418" aria-hidden="true" tabindex="-1"></a>Confusion matrix at the Youden-optimal cutoff (<span class="in">`r round(youden_cut, 2)`</span>):</span>
-<span id="cb31-419"><a href="#cb31-419" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-422"><a href="#cb31-422" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-423"><a href="#cb31-423" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: confusion</span></span>
-<span id="cb31-424"><a href="#cb31-424" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">conf_mat</span>(youden_cut))</span>
-<span id="cb31-425"><a href="#cb31-425" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb31-426"><a href="#cb31-426" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-427"><a href="#cb31-427" aria-hidden="true" tabindex="-1"></a>With a return rate of <span class="in">`r pct(data_summary$retention_rate)`</span>, **accuracy is misleading**: predicting &quot;everyone returns&quot; already scores about `r pct(data_summary$retention_rate)`. For marketing, the costly mistake is *missing a churner* (low specificity), not mistakenly flagging a loyal customer. So I prefer a cutoff above 0.5, which catches more of the non-returners. In practice the allocation uses the **probabilities themselves**, not a yes/no cutoff.</span>
-<span id="cb31-428"><a href="#cb31-428" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-431"><a href="#cb31-431" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-432"><a href="#cb31-432" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: gains</span></span>
-<span id="cb31-433"><a href="#cb31-433" aria-hidden="true" tabindex="-1"></a>p_gains</span>
-<span id="cb31-434"><a href="#cb31-434" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb31-435"><a href="#cb31-435" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-436"><a href="#cb31-436" aria-hidden="true" tabindex="-1"></a><span class="fu">## Does the model work for every segment?</span></span>
-<span id="cb31-437"><a href="#cb31-437" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-440"><a href="#cb31-440" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-441"><a href="#cb31-441" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: seg-perf</span></span>
-<span id="cb31-442"><a href="#cb31-442" aria-hidden="true" tabindex="-1"></a>seg_perf <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">actual_return =</span> <span class="fu">pct</span>(actual_return, <span class="dv">1</span>), <span class="at">mean_predicted =</span> <span class="fu">pct</span>(mean_predicted, <span class="dv">1</span>),</span>
-<span id="cb31-443"><a href="#cb31-443" aria-hidden="true" tabindex="-1"></a>                    <span class="at">auc =</span> <span class="fu">ifelse</span>(<span class="fu">is.na</span>(auc), <span class="st">&quot;n/a (all one outcome)&quot;</span>, <span class="fu">round</span>(auc, <span class="dv">3</span>))) <span class="sc">%&gt;%</span></span>
-<span id="cb31-444"><a href="#cb31-444" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">Segment =</span> segment, <span class="st">`</span><span class="at">Test n</span><span class="st">`</span> <span class="ot">=</span> n_test, <span class="st">`</span><span class="at">Actual return</span><span class="st">`</span> <span class="ot">=</span> actual_return,</span>
-<span id="cb31-445"><a href="#cb31-445" aria-hidden="true" tabindex="-1"></a>         <span class="st">`</span><span class="at">Mean predicted</span><span class="st">`</span> <span class="ot">=</span> mean_predicted, <span class="at">AUC =</span> auc) <span class="sc">%&gt;%</span> <span class="fu">kable</span>()</span>
-<span id="cb31-446"><a href="#cb31-446" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb31-447"><a href="#cb31-447" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-448"><a href="#cb31-448" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- ✏️ Comment: which segment does the model rank worst? Usually it&#39;s the one where everyone (or almost everyone) returns, so AUC is undefined/unstable. That&#39;s fine for loyal segments but matters for the at-risk group. --&gt;</span></span>
-<span id="cb31-449"><a href="#cb31-449" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-450"><a href="#cb31-450" aria-hidden="true" tabindex="-1"></a><span class="fu">## PCA scores, clusters, and multicollinearity</span></span>
-<span id="cb31-451"><a href="#cb31-451" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-454"><a href="#cb31-454" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-455"><a href="#cb31-455" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: vif</span></span>
-<span id="cb31-456"><a href="#cb31-456" aria-hidden="true" tabindex="-1"></a>vif_full <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">VIF =</span> <span class="fu">round</span>(VIF, <span class="dv">1</span>)) <span class="sc">%&gt;%</span> <span class="fu">kable</span>()</span>
-<span id="cb31-457"><a href="#cb31-457" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-375"><a href="#cb31-375" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-376"><a href="#cb31-376" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: model-compare</span></span>
+<span id="cb31-377"><a href="#cb31-377" aria-hidden="true" tabindex="-1"></a>model_compare <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(AIC, cv_auc, test_auc), <span class="sc">~</span> <span class="fu">round</span>(.x, <span class="dv">3</span>))) <span class="sc">%&gt;%</span></span>
+<span id="cb31-378"><a href="#cb31-378" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">Model =</span> model, <span class="at">Terms =</span> n_terms, <span class="st">`</span><span class="at">CV AUC (train)</span><span class="st">`</span> <span class="ot">=</span> cv_auc, <span class="st">`</span><span class="at">Test AUC</span><span class="st">`</span> <span class="ot">=</span> test_auc) <span class="sc">%&gt;%</span> <span class="fu">kable</span>()</span>
+<span id="cb31-379"><a href="#cb31-379" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-380"><a href="#cb31-380" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-381"><a href="#cb31-381" aria-hidden="true" tabindex="-1"></a>The final model is **`r final_name`**: it has the best cross-validated AUC, with ties broken in favor of fewer terms.</span>
+<span id="cb31-382"><a href="#cb31-382" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-385"><a href="#cb31-385" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-386"><a href="#cb31-386" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: roc-calib</span></span>
+<span id="cb31-387"><a href="#cb31-387" aria-hidden="true" tabindex="-1"></a><span class="co">#| layout-ncol: 2</span></span>
+<span id="cb31-388"><a href="#cb31-388" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 6</span></span>
+<span id="cb31-389"><a href="#cb31-389" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5.5</span></span>
+<span id="cb31-390"><a href="#cb31-390" aria-hidden="true" tabindex="-1"></a>p_roc</span>
+<span id="cb31-391"><a href="#cb31-391" aria-hidden="true" tabindex="-1"></a>p_calib</span>
+<span id="cb31-392"><a href="#cb31-392" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-393"><a href="#cb31-393" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-394"><a href="#cb31-394" aria-hidden="true" tabindex="-1"></a>**Calibration.** Across deciles of predicted probability, the largest gap between predicted and observed return rates is **`r pct(max(abs(calib$predicted - calib$observed)), 1)`**, so the probabilities can be read as real likelihoods and used directly in the budget model, not just to rank customers.</span>
+<span id="cb31-395"><a href="#cb31-395" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-398"><a href="#cb31-398" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-399"><a href="#cb31-399" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: odds-ratios</span></span>
+<span id="cb31-400"><a href="#cb31-400" aria-hidden="true" tabindex="-1"></a>p_or</span>
+<span id="cb31-401"><a href="#cb31-401" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-402"><a href="#cb31-402" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-403"><a href="#cb31-403" aria-hidden="true" tabindex="-1"></a><span class="fu">## Cutoff choice</span></span>
+<span id="cb31-404"><a href="#cb31-404" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-407"><a href="#cb31-407" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-408"><a href="#cb31-408" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: cutoffs</span></span>
+<span id="cb31-409"><a href="#cb31-409" aria-hidden="true" tabindex="-1"></a>cutoff_table <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="sc">-</span>rule, <span class="sc">~</span> <span class="fu">round</span>(.x, <span class="dv">3</span>))) <span class="sc">%&gt;%</span> <span class="fu">rename</span>(<span class="at">Rule =</span> rule) <span class="sc">%&gt;%</span> <span class="fu">kable</span>()</span>
+<span id="cb31-410"><a href="#cb31-410" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-411"><a href="#cb31-411" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-412"><a href="#cb31-412" aria-hidden="true" tabindex="-1"></a>Confusion matrix at the Youden-optimal cutoff (<span class="in">`r round(youden_cut, 2)`</span>):</span>
+<span id="cb31-413"><a href="#cb31-413" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-416"><a href="#cb31-416" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-417"><a href="#cb31-417" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: confusion</span></span>
+<span id="cb31-418"><a href="#cb31-418" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">conf_mat</span>(youden_cut))</span>
+<span id="cb31-419"><a href="#cb31-419" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-420"><a href="#cb31-420" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-421"><a href="#cb31-421" aria-hidden="true" tabindex="-1"></a>With a return rate of <span class="in">`r pct(data_summary$retention_rate)`</span>, **accuracy is misleading**: predicting &quot;everyone returns&quot; already scores about `r pct(data_summary$retention_rate)`. For marketing, the costly mistake is *missing a churner* (low specificity), not mistakenly flagging a loyal customer. So I prefer a cutoff above 0.5, which catches more of the non-returners. In practice the allocation uses the **probabilities themselves**, not a yes/no cutoff.</span>
+<span id="cb31-422"><a href="#cb31-422" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-425"><a href="#cb31-425" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-426"><a href="#cb31-426" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: gains</span></span>
+<span id="cb31-427"><a href="#cb31-427" aria-hidden="true" tabindex="-1"></a>p_gains</span>
+<span id="cb31-428"><a href="#cb31-428" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-429"><a href="#cb31-429" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-430"><a href="#cb31-430" aria-hidden="true" tabindex="-1"></a><span class="fu">## Does the model work for every segment?</span></span>
+<span id="cb31-431"><a href="#cb31-431" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-434"><a href="#cb31-434" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-435"><a href="#cb31-435" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: seg-perf</span></span>
+<span id="cb31-436"><a href="#cb31-436" aria-hidden="true" tabindex="-1"></a>seg_perf <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">actual_return =</span> <span class="fu">pct</span>(actual_return, <span class="dv">1</span>), <span class="at">mean_predicted =</span> <span class="fu">pct</span>(mean_predicted, <span class="dv">1</span>),</span>
+<span id="cb31-437"><a href="#cb31-437" aria-hidden="true" tabindex="-1"></a>                    <span class="at">auc =</span> <span class="fu">ifelse</span>(<span class="fu">is.na</span>(auc), <span class="st">&quot;n/a (all one outcome)&quot;</span>, <span class="fu">round</span>(auc, <span class="dv">3</span>))) <span class="sc">%&gt;%</span></span>
+<span id="cb31-438"><a href="#cb31-438" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">Segment =</span> segment, <span class="st">`</span><span class="at">Test n</span><span class="st">`</span> <span class="ot">=</span> n_test, <span class="st">`</span><span class="at">Actual return</span><span class="st">`</span> <span class="ot">=</span> actual_return,</span>
+<span id="cb31-439"><a href="#cb31-439" aria-hidden="true" tabindex="-1"></a>         <span class="st">`</span><span class="at">Mean predicted</span><span class="st">`</span> <span class="ot">=</span> mean_predicted, <span class="at">AUC =</span> auc) <span class="sc">%&gt;%</span> <span class="fu">kable</span>()</span>
+<span id="cb31-440"><a href="#cb31-440" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-441"><a href="#cb31-441" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-442"><a href="#cb31-442" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- ✏️ Comment: which segment does the model rank worst? Usually it&#39;s the one where everyone (or almost everyone) returns, so AUC is undefined/unstable. That&#39;s fine for loyal segments but matters for the at-risk group. --&gt;</span></span>
+<span id="cb31-443"><a href="#cb31-443" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-444"><a href="#cb31-444" aria-hidden="true" tabindex="-1"></a><span class="fu">## PCA scores, clusters, and multicollinearity</span></span>
+<span id="cb31-445"><a href="#cb31-445" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-448"><a href="#cb31-448" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-449"><a href="#cb31-449" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: vif</span></span>
+<span id="cb31-450"><a href="#cb31-450" aria-hidden="true" tabindex="-1"></a>vif_full <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">VIF =</span> <span class="fu">round</span>(VIF, <span class="dv">1</span>)) <span class="sc">%&gt;%</span> <span class="fu">kable</span>()</span>
+<span id="cb31-451"><a href="#cb31-451" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-452"><a href="#cb31-452" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-453"><a href="#cb31-453" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Multicollinearity is real.** Spend, trips, product breadth and active weeks have large VIFs (above 10 means serious collinearity). Their individual coefficients are unstable, though predictions are fine.</span>
+<span id="cb31-454"><a href="#cb31-454" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>I also had to drop <span class="in">`avg_basket`</span> entirely, because log(spend) = log(trips) + log(avg basket) **exactly**, which is perfect collinearity.</span>
+<span id="cb31-455"><a href="#cb31-455" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**PC scores remove the problem:** the largest correlation between any two PCs is <span class="in">`r signif(pc_max_cor, 2)`</span>. The cost is interpretability, since &quot;PC2 up by 1&quot; is harder to explain to a marketer than &quot;coupon use up 10 points&quot;.</span>
+<span id="cb31-456"><a href="#cb31-456" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Adding segments** to the model changes CV AUC only slightly (see table). Most of what the segment knows is already in recency, frequency and trend. The segment is still useful *for action*, because a campaign targets a segment, not a coefficient.</span>
+<span id="cb31-457"><a href="#cb31-457" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Never include PCs and all original variables together:** the PCs are exact linear combinations of those variables.</span>
 <span id="cb31-458"><a href="#cb31-458" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-459"><a href="#cb31-459" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Multicollinearity is real.** Spend, trips, product breadth and active weeks have large VIFs (above 10 means serious collinearity). Their individual coefficients are unstable, though predictions are fine.</span>
-<span id="cb31-460"><a href="#cb31-460" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>I also had to drop <span class="in">`avg_basket`</span> entirely, because log(spend) = log(trips) + log(avg basket) **exactly**, which is perfect collinearity.</span>
-<span id="cb31-461"><a href="#cb31-461" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**PC scores remove the problem:** the largest correlation between any two PCs is <span class="in">`r signif(pc_max_cor, 2)`</span>. The cost is interpretability, since &quot;PC2 up by 1&quot; is harder to explain to a marketer than &quot;coupon use up 10 points&quot;.</span>
-<span id="cb31-462"><a href="#cb31-462" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Adding segments** to the model changes CV AUC only slightly (see table). Most of what the segment knows is already in recency, frequency and trend. The segment is still useful *for action*, because a campaign targets a segment, not a coefficient.</span>
-<span id="cb31-463"><a href="#cb31-463" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Never include PCs and all original variables together:** the PCs are exact linear combinations of those variables.</span>
-<span id="cb31-464"><a href="#cb31-464" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-465"><a href="#cb31-465" aria-hidden="true" tabindex="-1"></a><span class="fu"># 8. Assumptions, risks, and what would improve this decision {#assumptions}</span></span>
-<span id="cb31-466"><a href="#cb31-466" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-467"><a href="#cb31-467" aria-hidden="true" tabindex="-1"></a>**Assumptions**</span>
-<span id="cb31-468"><a href="#cb31-468" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-469"><a href="#cb31-469" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Feature-period behavior predicts Q4 behavior. Q4 includes the holidays, so return rates may be seasonally inflated.</span>
-<span id="cb31-470"><a href="#cb31-470" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Response-curve parameters (margin <span class="in">`r pct(ASSUMP$margin)`</span>, save rate <span class="in">`r pct(ASSUMP$save_rate)`</span>, base growth <span class="in">`r pct(ASSUMP$base_growth)`</span>, half-saturation <span class="in">`r dol(ASSUMP$half_sat)`</span>/customer) are assumptions. Section 2.3 shows how much the allocation depends on them.</span>
-<span id="cb31-471"><a href="#cb31-471" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Past coupon redemption is a usable stand-in for future marketing responsiveness.</span>
-<span id="cb31-472"><a href="#cb31-472" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Revenue is a stand-in for profit, using one blended margin.</span>
-<span id="cb31-473"><a href="#cb31-473" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-474"><a href="#cb31-474" aria-hidden="true" tabindex="-1"></a>**Risks and ethics**</span>
-<span id="cb31-475"><a href="#cb31-475" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-476"><a href="#cb31-476" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Heavy discounting of Deal-Driven customers can **train** them to wait for coupons. Cap the offer depth and track margin, not just sales.</span>
-<span id="cb31-477"><a href="#cb31-477" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Segments are built on behavior, not demographics, which avoids targeting by income or age. Offers to lower-income areas should still be reviewed for fairness.</span>
-<span id="cb31-478"><a href="#cb31-478" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-479"><a href="#cb31-479" aria-hidden="true" tabindex="-1"></a>**What would improve the decision**</span>
-<span id="cb31-480"><a href="#cb31-480" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-481"><a href="#cb31-481" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Product margins by category.</span>
-<span id="cb31-482"><a href="#cb31-482" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Cost per channel (email vs. direct mail).</span>
-<span id="cb31-483"><a href="#cb31-483" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Results from past campaigns with control groups, which would give real uplift estimates instead of assumed ones.</span>
-<span id="cb31-484"><a href="#cb31-484" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>More than one year of data, to separate seasonality from trend.</span>
-<span id="cb31-485"><a href="#cb31-485" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-486"><a href="#cb31-486" aria-hidden="true" tabindex="-1"></a><span class="fu"># Appendix A: Answers to the guiding questions</span></span>
-<span id="cb31-487"><a href="#cb31-487" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-488"><a href="#cb31-488" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>**PC1** is overall engagement or wallet size. Spend, trips, product breadth and active weeks all load positively and with similar weight (Section 4).</span>
-<span id="cb31-489"><a href="#cb31-489" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>**k = `r K`** gave the best balance of silhouette, stability, a usable minimum cluster size, and distinct marketing actions (Section 5).</span>
-<span id="cb31-490"><a href="#cb31-490" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>**Clusters vs. segments:** clusters are geometry; segments are clusters that have been named, checked against evidence and given a distinct action (Section 6).</span>
-<span id="cb31-491"><a href="#cb31-491" aria-hidden="true" tabindex="-1"></a><span class="ss">4.  </span>**Most valuable:** `r value_seg$segment` (average annual spend `r dol(value_seg$annual_value)`). **Most growth opportunity:** the segment with the highest modeled marginal return, <span class="in">`r top_seg$segment`</span>.</span>
-<span id="cb31-492"><a href="#cb31-492" aria-hidden="true" tabindex="-1"></a><span class="ss">5.  </span>**Most likely to return:** customers with recent, frequent, steady purchases and a stable Q3 share. By segment, that is <span class="in">`r hi_p_seg$segment`</span> (<span class="in">`r pct(hi_p_seg$p_return)`</span>).</span>
-<span id="cb31-493"><a href="#cb31-493" aria-hidden="true" tabindex="-1"></a><span class="ss">6.  </span>**Why not spend the most on high-probability customers:** they return anyway, so the incremental effect is small (Section 2.2 chart).</span>
-<span id="cb31-494"><a href="#cb31-494" aria-hidden="true" tabindex="-1"></a><span class="ss">7.  </span>**Why not equal:** segments differ in value, risk and responsiveness, and equal spending ignores all three.</span>
-<span id="cb31-495"><a href="#cb31-495" aria-hidden="true" tabindex="-1"></a><span class="ss">8.  </span>**Assumptions:** see Section 8.</span>
-<span id="cb31-496"><a href="#cb31-496" aria-hidden="true" tabindex="-1"></a><span class="ss">9.  </span>**More information:** margins, channel costs, past campaign uplift, more history.</span>
-<span id="cb31-497"><a href="#cb31-497" aria-hidden="true" tabindex="-1"></a><span class="ss">10. </span>**Experiment:** a randomized 20% holdout per segment, measuring incremental spend and ROI (Section 2.5).</span>
-<span id="cb31-498"><a href="#cb31-498" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-499"><a href="#cb31-499" aria-hidden="true" tabindex="-1"></a><span class="fu"># Appendix B: Reproducibility</span></span>
-<span id="cb31-500"><a href="#cb31-500" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-503"><a href="#cb31-503" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-504"><a href="#cb31-504" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: session</span></span>
-<span id="cb31-505"><a href="#cb31-505" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb31-506"><a href="#cb31-506" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: &quot;R session info&quot;</span></span>
-<span id="cb31-507"><a href="#cb31-507" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span>
-<span id="cb31-508"><a href="#cb31-508" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb31-509"><a href="#cb31-509" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-510"><a href="#cb31-510" aria-hidden="true" tabindex="-1"></a>Random seeds are fixed (<span class="in">`set.seed(167)`</span>) for the train/test split, k-means starts, stability resampling and Monte Carlo draws, so re-running produces identical results.</span>
-<span id="cb31-511"><a href="#cb31-511" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-512"><a href="#cb31-512" aria-hidden="true" tabindex="-1"></a><span class="fu"># Appendix C: Full analysis code</span></span>
-<span id="cb31-513"><a href="#cb31-513" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-516"><a href="#cb31-516" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb31-517"><a href="#cb31-517" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: code</span></span>
-<span id="cb31-518"><a href="#cb31-518" aria-hidden="true" tabindex="-1"></a><span class="co">#| file: R/analysis.R</span></span>
-<span id="cb31-519"><a href="#cb31-519" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb31-520"><a href="#cb31-520" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb31-521"><a href="#cb31-521" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-459"><a href="#cb31-459" aria-hidden="true" tabindex="-1"></a><span class="fu"># 8. Assumptions, risks, and what would improve this decision {#assumptions}</span></span>
+<span id="cb31-460"><a href="#cb31-460" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-461"><a href="#cb31-461" aria-hidden="true" tabindex="-1"></a>**Assumptions**</span>
+<span id="cb31-462"><a href="#cb31-462" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-463"><a href="#cb31-463" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Feature-period behavior predicts Q4 behavior. Q4 includes the holidays, so return rates may be seasonally inflated.</span>
+<span id="cb31-464"><a href="#cb31-464" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Response-curve parameters (margin <span class="in">`r pct(ASSUMP$margin)`</span>, save rate <span class="in">`r pct(ASSUMP$save_rate)`</span>, base growth <span class="in">`r pct(ASSUMP$base_growth)`</span>, half-saturation <span class="in">`r dol(ASSUMP$half_sat)`</span>/customer) are assumptions. Section 2.3 shows how much the allocation depends on them.</span>
+<span id="cb31-465"><a href="#cb31-465" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Past coupon redemption is a usable stand-in for future marketing responsiveness.</span>
+<span id="cb31-466"><a href="#cb31-466" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Revenue is a stand-in for profit, using one blended margin.</span>
+<span id="cb31-467"><a href="#cb31-467" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-468"><a href="#cb31-468" aria-hidden="true" tabindex="-1"></a>**Risks and ethics**</span>
+<span id="cb31-469"><a href="#cb31-469" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-470"><a href="#cb31-470" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Heavy discounting of Deal-Driven customers can **train** them to wait for coupons. Cap the offer depth and track margin, not just sales.</span>
+<span id="cb31-471"><a href="#cb31-471" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Segments are built on behavior, not demographics, which avoids targeting by income or age. Offers to lower-income areas should still be reviewed for fairness.</span>
+<span id="cb31-472"><a href="#cb31-472" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-473"><a href="#cb31-473" aria-hidden="true" tabindex="-1"></a>**What would improve the decision**</span>
+<span id="cb31-474"><a href="#cb31-474" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-475"><a href="#cb31-475" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Product margins by category.</span>
+<span id="cb31-476"><a href="#cb31-476" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Cost per channel (email vs. direct mail).</span>
+<span id="cb31-477"><a href="#cb31-477" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Results from past campaigns with control groups, which would give real uplift estimates instead of assumed ones.</span>
+<span id="cb31-478"><a href="#cb31-478" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>More than one year of data, to separate seasonality from trend.</span>
+<span id="cb31-479"><a href="#cb31-479" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-480"><a href="#cb31-480" aria-hidden="true" tabindex="-1"></a><span class="fu"># Appendix A: Answers to the guiding questions</span></span>
+<span id="cb31-481"><a href="#cb31-481" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-482"><a href="#cb31-482" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>**PC1** is overall engagement or wallet size. Spend, trips, product breadth and active weeks all load positively and with similar weight (Section 4).</span>
+<span id="cb31-483"><a href="#cb31-483" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>**k = `r K`** gave the best balance of silhouette, stability, a usable minimum cluster size, and distinct marketing actions (Section 5).</span>
+<span id="cb31-484"><a href="#cb31-484" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>**Clusters vs. segments:** clusters are geometry; segments are clusters that have been named, checked against evidence and given a distinct action (Section 6).</span>
+<span id="cb31-485"><a href="#cb31-485" aria-hidden="true" tabindex="-1"></a><span class="ss">4.  </span>**Most valuable:** `r value_seg$segment` (average annual spend `r dol(value_seg$annual_value)`). **Most growth opportunity:** the segment with the highest modeled marginal return, <span class="in">`r top_seg$segment`</span>.</span>
+<span id="cb31-486"><a href="#cb31-486" aria-hidden="true" tabindex="-1"></a><span class="ss">5.  </span>**Most likely to return:** customers with recent, frequent, steady purchases and a stable Q3 share. By segment, that is <span class="in">`r hi_p_seg$segment`</span> (<span class="in">`r pct(hi_p_seg$p_return)`</span>).</span>
+<span id="cb31-487"><a href="#cb31-487" aria-hidden="true" tabindex="-1"></a><span class="ss">6.  </span>**Why not spend the most on high-probability customers:** they return anyway, so the incremental effect is small (Section 2.2 chart).</span>
+<span id="cb31-488"><a href="#cb31-488" aria-hidden="true" tabindex="-1"></a><span class="ss">7.  </span>**Why not equal:** segments differ in value, risk and responsiveness, and equal spending ignores all three.</span>
+<span id="cb31-489"><a href="#cb31-489" aria-hidden="true" tabindex="-1"></a><span class="ss">8.  </span>**Assumptions:** see Section 8.</span>
+<span id="cb31-490"><a href="#cb31-490" aria-hidden="true" tabindex="-1"></a><span class="ss">9.  </span>**More information:** margins, channel costs, past campaign uplift, more history.</span>
+<span id="cb31-491"><a href="#cb31-491" aria-hidden="true" tabindex="-1"></a><span class="ss">10. </span>**Experiment:** a randomized 20% holdout per segment, measuring incremental spend and ROI (Section 2.4).</span>
+<span id="cb31-492"><a href="#cb31-492" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-493"><a href="#cb31-493" aria-hidden="true" tabindex="-1"></a><span class="fu"># Appendix B: Reproducibility</span></span>
+<span id="cb31-494"><a href="#cb31-494" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-497"><a href="#cb31-497" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-498"><a href="#cb31-498" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: session</span></span>
+<span id="cb31-499"><a href="#cb31-499" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb31-500"><a href="#cb31-500" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: &quot;R session info&quot;</span></span>
+<span id="cb31-501"><a href="#cb31-501" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span>
+<span id="cb31-502"><a href="#cb31-502" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb31-503"><a href="#cb31-503" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-504"><a href="#cb31-504" aria-hidden="true" tabindex="-1"></a>Random seeds are fixed (<span class="in">`set.seed(167)`</span>) for the train/test split, k-means starts, stability resampling and Monte Carlo draws, so re-running produces identical results.</span>
+<span id="cb31-505"><a href="#cb31-505" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-506"><a href="#cb31-506" aria-hidden="true" tabindex="-1"></a><span class="fu"># Appendix C: Full analysis code</span></span>
+<span id="cb31-507"><a href="#cb31-507" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-510"><a href="#cb31-510" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-511"><a href="#cb31-511" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: code</span></span>
+<span id="cb31-512"><a href="#cb31-512" aria-hidden="true" tabindex="-1"></a><span class="co">#| file: R/analysis.R</span></span>
+<span id="cb31-513"><a href="#cb31-513" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb31-514"><a href="#cb31-514" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb31-515"><a href="#cb31-515" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

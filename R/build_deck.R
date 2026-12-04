@@ -12,7 +12,7 @@ suppressPackageStartupMessages({ library(jsonlite); library(htmltools) })
 esc  <- function(x) htmlEscape(as.character(x))
 dol  <- function(x) scales::dollar(x, accuracy = 1)
 dolk <- function(x) ifelse(abs(x) >= 1e6, paste0("$", formatC(x / 1e6, format = "f", digits = 1), "M"),
-                    ifelse(abs(x) >= 1e3, paste0("$", round(x / 1e3), "K"), paste0("$", round(x))))
+                    ifelse(abs(x) >= 1e3, paste0("$", round(x / 1e3, ifelse(abs(x) < 1e4, 1, 0)), "K"), paste0("$", round(x))))
 pct  <- function(x, d = 0) scales::percent(x, accuracy = 10^-d)
 num  <- function(x) scales::comma(x)
 fill <- function(template, ...) {               # replace {{key}} placeholders

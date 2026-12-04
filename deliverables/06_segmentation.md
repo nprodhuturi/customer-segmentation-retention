@@ -26,7 +26,7 @@ K-means groups households by behavioral similarity; it does not say what to do w
 | **At-Risk / Fading** | $193 | 1.1% | Win back | Triggered win-back offer after inactivity; A/B test two offer levels | Reactivation rate vs. holdout |
 | **Light / Top-Up** | $216 | 1.2% | Low-cost nurture | Automated email/app reminders and digital coupons | Trips per month; basket size |
 
-PCA profile of each segment: [add from report §4/§6: e.g. "high PC1 (engagement)"]
+PCA profile: each segment's average PC1 (engagement) and PC2 scores are in the profile table in [report §6](https://nprodhuturi.github.io/customer-segmentation-retention/report.html), and the segment map in §5 plots every household on PC1 vs. PC2. See [Deliverable 4](04_pca.md) for what each component means.
 
 ## Evidence behind each label
 - **Core Loyal:** highest value per household by far and nearly certain to return, so the goal is protecting that value, not buying purchases they'd make anyway.

@@ -46,7 +46,7 @@ chase_profit <- strategy_compare$incremental_profit[strategy_compare$strategy ==
 Put the largest share of the budget, **`r dol(top_seg$allocation)` (`r pct(top_seg$pct_budget)`)**, into **`r top_seg$segment`**. Protect the most valuable customers with recognition rather than discounts, and keep low-cost contact with everyone else. Hold back a randomized **20% control group in every segment** so we can measure what the spending actually caused.
 :::
 
-- **Who our customers are.** `r format(nrow(cust), big.mark = ",")` households fall into **`r K` segments** (`r paste(levels(cust$segment), collapse = ", ")`). The segments differ mainly in overall engagement (PC1), deal-seeking (PC2) and whether spending is fading.
+- **Who our customers are.** `r format(nrow(cust), big.mark = ",")` households fall into **`r K` segments** (`r paste(levels(cust$segment), collapse = ", ")`). The segments differ mainly in overall engagement (PC1), trip type (PC2), price sensitivity (PC3) and whether spending is fading (PC4).
 - **Who will come back.** `r pct(data_summary$retention_rate)` of households purchased again in Oct–Dec. The logistic model ranks customers well (test AUC = **`r round(auc_final, 3)`**). Its 20% lowest-scored customers contain **`r pct(gain_at_20)`** of the customers who did not return.
 - **Why not give the most to the highest-probability customers?** **`r hi_p_seg$segment`** has a predicted return rate of `r pct(hi_p_seg$p_return)`; they will come back anyway. Under our stated assumptions, "chasing" high probabilities yields `r dol(chase_profit)` of modeled incremental profit, compared with **`r dol(rec_profit)`** for the recommended plan (`r dol(eq_profit)` for an equal split).
 - **How we'll know it worked.** Each segment gets a randomized holdout group. Success is measured as **incremental spend per household (treated minus control)**, not as raw return rate.
@@ -126,15 +126,7 @@ mc_summary %>% mutate(across(-segment, pct)) %>%
 
 If the boxes are narrow and don't overlap much, the *ranking* of segments holds up even when the exact assumptions are wrong. That ranking is what I'm confident in; the exact dollar amounts are less certain.
 
-## 2.4 Interactive budget simulator
-
-::: callout-tip
-## Try your own allocation
-
-The one-page [**marketing brief**](brief.html) includes an interactive simulator. Pick a starting strategy (recommended, equal, by size, or chase likely returners), drag the sliders, and watch modeled profit and the diminishing-returns curves update. It runs entirely in the browser with no internet needed.
-:::
-
-## 2.5 Measuring whether the spending *caused* purchases
+## 2.4 Measuring whether the spending *caused* purchases
 
 **Design:** within each segment, randomly assign **80% to treatment and 20% to a holdout** that receives no campaign. Run for one quarter. The causal effect is the treated − holdout difference in spend per household, and ROI = (incremental gross profit − cost) / cost.
 
@@ -223,11 +215,13 @@ p_loadings
 top_loadings %>% rename(Component = PC, `Strongest loadings` = top) %>% kable()
 ```
 
-**Interpretation.** <!-- ✏️ Check these against YOUR loading plot and edit. -->
+**Interpretation.**
 
-- **PC1 = overall engagement / size of wallet.** Spend, trips, product breadth and active weeks all load positively and with similar weight. A household high on PC1 does most of its shopping here. This is the "how much" axis.
-- **PC2 = deal-seeking.** Coupon use and discount rate dominate. It separates customers who respond to price from those who don't, which is the "how they shop" axis.
-- **PC3 and beyond** pick up trend (Q3 share / recency, i.e. fading customers) and mix (fresh vs. private label).
+- **PC1 (42% of variance) = overall engagement / size of wallet.** Spend (+0.43), distinct products (+0.43), trips (+0.41) and active weeks (+0.40) all load positively with nearly equal weight. A household high on PC1 does most of its shopping here. This is the "how much" axis, and it carries far more variance than any other component.
+- **PC2 (12%) = trip type: big stock-up vs. small budget top-up.** Average basket (−0.55), coupon-basket share (−0.49) and fresh share (−0.32) pull one way; private-label share (+0.34) pulls the other. Low PC2 means large baskets with coupons and fresh food; high PC2 means small, private-label trips.
+- **PC3 (10%) = price sensitivity / deal-seeking.** Discount rate dominates (+0.71), with private-label (+0.45) and coupon-basket share (+0.39).
+- **PC4 (10%) = fading activity.** A low share of spend in Q3 (−0.86) and longer recency (+0.43): customers whose shopping dropped off over the summer, the At-Risk signal.
+- **PC5 (9%) = fresh-food focus** (fresh share +0.85).
 
 PCA confirms the redundancy concern: spend, trips, products and weeks are largely **one** underlying behavior. Clustering on the raw variables would effectively count engagement four times.
 
@@ -315,7 +309,7 @@ size_spend %>%
 #| results: asis
 evidence <- c(
   "Core Loyal" = "Highest spend and trip frequency, broadest product range, high PC1. They already treat us as their main store.",
-  "Deal-Driven Growth" = "Mid-level spend with the highest discount and coupon use (high PC2) and above-average coupon redemption. Proven responsiveness to offers.",
+  "Deal-Driven Growth" = "Mid-level spend with the highest discount and coupon use and above-average coupon redemption. Proven responsiveness to offers.",
   "At-Risk / Fading" = "Long time since last purchase and a falling share of spend in Q3. Lowest return rate: the relationship is ending.",
   "Light / Top-Up" = "Low spend, small or few baskets and narrow product range. Likely does main shopping elsewhere and stops here for top-ups."
 )
@@ -438,7 +432,7 @@ vif_full %>% mutate(VIF = round(VIF, 1)) %>% kable()
 7.  **Why not equal:** segments differ in value, risk and responsiveness, and equal spending ignores all three.
 8.  **Assumptions:** see Section 8.
 9.  **More information:** margins, channel costs, past campaign uplift, more history.
-10. **Experiment:** a randomized 20% holdout per segment, measuring incremental spend and ROI (Section 2.5).
+10. **Experiment:** a randomized 20% holdout per segment, measuring incremental spend and ROI (Section 2.4).
 
 # Appendix B: Reproducibility
 

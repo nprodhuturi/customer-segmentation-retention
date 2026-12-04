@@ -13,7 +13,7 @@ Using a year of household-level retail transactions, I built customer-level beha
 - 2,446 households grouped into 4 business segments (k-means with k = 4)
 - **Core Loyal** is the most valuable segment: 41% of households but 77% of customer value (~$3,500/year each)
 - **Deal-Driven Growth** has the most growth opportunity: mid value (~$990/year), and the second-highest coupon redemption and response to marketing
-- Logistic model: AUC [fill in: held-out test AUC]; the lowest-scored 20% of households contain 79% of non-returners
+- Logistic model: **test AUC 0.879**; on the test set, the lowest-scored 20% of households contain 75% of non-returners
 - Largest budget line: **$650K (65%) to Core Loyal**, spent on loyalty recognition rather than discounts
 
 ## $1M allocation
@@ -25,8 +25,6 @@ Using a year of household-level retail transactions, I built customer-level beha
 | At-Risk / Fading | 266 | 1% | $50K (5%) | Win back | Triggered win-back offer after inactivity; A/B test two offer levels |
 | Light / Top-Up | 260 | 1% | $50K (5%) | Nurture | Automated email/app reminders and digital coupons |
 
-![Budget allocation by segment](images/key_chart.png)
-<!-- save your best chart as images/key_chart.png -->
 
 ## Key decisions
 - **Why k = 4:** k = 2 scored best statistically (silhouette 0.32) but only splits customers into heavy vs. light, which is too coarse to plan marketing around. From k = 3 to 5, silhouette is nearly flat (~0.21), so going to 4 costs little in fit and adds a distinct, actionable segment. k = 4 keeps the smallest cluster at about 11% of households (big enough to target), while k = 6 drops cluster stability to 0.70 and shrinks the smallest cluster to 7%.
@@ -37,7 +35,7 @@ Using a year of household-level retail transactions, I built customer-level beha
 - **At-Risk is funded as a test, not a bet:** win-back response is uncertain (no coupon redemption history), so $50K funds a controlled experiment with two offer levels before committing more money.
 
 ## What the model is worth in business terms
-The model works as a churn detector: across all 2,446 households, the **lowest-scored 20% contain 79% of the customers who didn't return**. Those are mostly At-Risk / Fading and Light / Top-Up households, which is where the win-back test and low-cost nurture budget go.
+The model works as a churn detector: on the held-out test set, the **lowest-scored 20% of households contain 75% of the customers who didn't return**. Those are mostly At-Risk / Fading and Light / Top-Up households, which is where the win-back test and low-cost nurture budget go.
 
 ## Deliverables
 
@@ -48,13 +46,13 @@ Each analysis deliverable has its own page in `deliverables/` with the key table
 | 4 | PCA: explained variance and loading interpretation | [`04_pca.md`](deliverables/04_pca.md) | `outputs/pca_explained_variance.csv`, `outputs/pca_loadings.csv` | §4 |
 | 5 | K-means: choice of k, cluster sizes, diagnostics | [`05_kmeans.md`](deliverables/05_kmeans.md) | `outputs/k_diagnostics.csv`, `outputs/kmeans_cluster_sizes.csv` | §5 |
 | 6 | Segmentation table: labels, evidence, marketing actions | [`06_segmentation.md`](deliverables/06_segmentation.md) | `outputs/segment_table.csv` | §6 |
-| 7 | Logistic regression: evaluation on held-out data | [`07_logistic_regression.md`](deliverables/07_logistic_regression.md) | `outputs/logistic_test_metrics.csv`, `outputs/customer_scores.csv` | §7 |
+| 7 | Logistic regression: evaluation on held-out data | [`07_logistic_regression.md`](deliverables/07_logistic_regression.md) | `outputs/logistic_model_comparison.csv`, `outputs/logistic_test_metrics.csv`, `outputs/logistic_performance_by_segment.csv`, `outputs/logistic_vif.csv` | §7 |
 | 8 | $1M marketing allocation table and justification | [`08_budget_allocation.md`](deliverables/08_budget_allocation.md) | `outputs/budget_table.csv` | §2 |
 
 ## Limitations & next steps
 - **Assumptions:** past spending and coupon redemption predict how each segment will respond to future marketing; profit is modeled with an assumed 25% gross margin; a segment's response to marketing is estimated from historical redemption and holdout comparisons rather than a live experiment.
 - **Data that would improve the decision:** product margins, campaign response history, customer acquisition costs
-- **Next steps:** run the holdout tests for each segment to measure what the spending actually causes; add product margins so value is measured in profit; improve the model's ranking *within* segments (within-segment AUC is 0.68–0.77 vs. 0.885 overall).
+- **Next steps:** run the holdout tests for each segment to measure what the spending actually causes; add product margins so value is measured in profit; improve the model's ranking *within* segments (test AUC is only 0.68 for At-Risk / Fading vs. 0.879 overall).
 
 ## Repository structure
 ```
@@ -63,8 +61,6 @@ Each analysis deliverable has its own page in `deliverables/` with the key table
 │   ├── build_deck.R      # builds deck.html from analysis results
 │   ├── deck.css          # slide styling
 │   └── deck.js           # slide navigation
-├── images/
-│   └── key_chart.png      # main chart shown in this README
 ├── deliverables/          # one page per analysis deliverable (4–8)
 │   ├── 04_pca.md
 │   ├── 05_kmeans.md
@@ -77,7 +73,10 @@ Each analysis deliverable has its own page in `deliverables/` with the key table
 │   ├── k_diagnostics.csv         # WSS, silhouette, stability for each k
 │   ├── kmeans_cluster_sizes.csv
 │   ├── segment_table.csv
+│   ├── logistic_model_comparison.csv
 │   ├── logistic_test_metrics.csv
+│   ├── logistic_performance_by_segment.csv
+│   ├── logistic_vif.csv
 │   ├── customer_scores.csv       # household cluster, segment, predicted return
 │   └── budget_table.csv          # $1M allocation by segment
 ├── report.qmd / report.html  # Quarto report (source / rendered)
@@ -90,11 +89,10 @@ Each analysis deliverable has its own page in `deliverables/` with the key table
 ## How to reproduce
 1. Clone the repo:
    `git clone https://github.com/nprodhuturi/customer-segmentation-retention.git`
-2. Install the R packages. The data comes from the `completejourney` R package, so there is nothing to download separately:
+2. Install [Quarto](https://quarto.org) and the R packages. The data comes from the `completejourney` R package, so there is nothing to download separately:
    ```r
-   install.packages(c("completejourney", "tidyverse", "tidymodels", "factoextra", "quarto"))
+   install.packages(c("completejourney", "tidyverse", "cluster", "factoextra", "car", "pROC", "scales", "jsonlite", "htmltools", "knitr", "rmarkdown"))
    ```
-   [check: add any other packages from the `library()` lines in `R/analysis.R`]
 3. Run `R/analysis.R`. It builds the household features, runs PCA, k-means and the logistic model, and writes every file in `outputs/`.
 4. Render the report: `quarto render report.qmd`
 5. Build the slides: run `R/build_deck.R`

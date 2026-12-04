@@ -503,8 +503,8 @@ seg_econ <- cust %>%
     n = n(),
     p_return = mean(p_return),
     actual_return = mean(retained),
+    median_annual_value = median(annual_value),  # must come before annual_value is overwritten by its mean
     annual_value = mean(annual_value),
-    median_annual_value = median(annual_value),
     redeemer_rate = mean(redeemer),
     holdout_mean = mean(holdout_spend),
     holdout_sd = sd(holdout_spend),
@@ -607,5 +607,13 @@ write_csv(cust %>% select(household_id, cluster, segment, p_return, retained, re
           "outputs/customer_scores.csv")
 write_csv(budget_table, "outputs/budget_table.csv")
 write_csv(k_diag, "outputs/k_diagnostics.csv")
+write_csv(pca_var, "outputs/pca_explained_variance.csv")
+write_csv(loadings %>% select(variable, label, PC, loading) %>%
+            pivot_wider(names_from = PC, values_from = loading),
+          "outputs/pca_loadings.csv")
+write_csv(model_compare, "outputs/logistic_model_comparison.csv")
+write_csv(cutoff_table, "outputs/logistic_test_metrics.csv")
+write_csv(seg_perf, "outputs/logistic_performance_by_segment.csv")
+write_csv(vif_full, "outputs/logistic_vif.csv")
 message("Analysis complete. Final model: ", final_name,
         " | test AUC = ", round(as.numeric(auc(roc_final)), 3))
