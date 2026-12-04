@@ -1,0 +1,5 @@
+cluster,segment,households,avg_annual_value,value_share,pct_of_households,predicted_return,actual_return,coupon_redeemer_rate,response_index,median_recency_days,median_frequency,median_monetary_9mo,goal,marketing_action,kpi
+1,Core Loyal,994,3526.27,0.7733,0.4064,0.9926,0.995,0.2767,2.141,3,69.0,2199.35,Protect,"Loyalty recognition, personalized offers, early access; avoid blanket discounts",Spend/household vs. holdout group
+2,Deal-Driven Growth,926,993.43,0.203,0.3786,0.9654,0.9654,0.0443,0.343,10,24.0,639.12,Grow,Targeted coupons in adjacent categories; cross-sell fresh and private label,Incremental spend/household; coupon ROI
+3,At-Risk / Fading,266,192.76,0.0113,0.1087,0.7026,0.7256,0.0,0.0,86,6.0,130.23,Win back,Triggered win-back offer after inactivity; A/B test two offer levels,Reactivation rate vs. holdout
+4,Light / Top-Up,260,215.74,0.0124,0.1063,0.908,0.8769,0.0,0.0,14,7.5,128.58,Low-cost nurture,Automated email/app reminders and digital coupons,Trips per month; basket size
